@@ -1,0 +1,1 @@
+Rev.149 Web開発版。GitHub Pagesのmain / (root)から配信。正式サービス未開始。ステータス試算は保存キャラクターと未接続。Android実機未検証。
