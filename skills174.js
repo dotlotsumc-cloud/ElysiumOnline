@@ -1,0 +1,9 @@
+const TREES174=[['封呪','剣技','纏装剣'],['カルレイ流剣術','剣技','レイピア'],['地竜の加護','双剣技','祈りの剣'],['賢者の知恵','恋魔法','愛魔法'],['蒼神の加護','槍術','水槍'],['陽封呪','鞭','炎舞'],['ガンスミス','物理銃','魔装銃'],['狂戦士','斧','ハンマー'],['薬学','狩り','暗殺'],['パリパラ','暴走','守護']];
+function tree174(c){let h=c.hero||0;if(c.tree174?.hero!==h)c.tree174={hero:h,lv:[0,0,0],skills:{},slots:Array(7).fill(null),normal:1};return c.tree174}
+function catalog174(c){return TREES174[c.hero||0].flatMap((name,t)=>[1,20,61,81].map((need,j)=>({id:t*4+j,t,need,name:name+'・'+['単体技','範囲技','上位単体技','上位範囲技'][j],area:j%2===1,hits:j%2?3:6,mult:j%2?.7:1,cast:j%2?0:1,motion:j%2?.6:1.2,delay:j%2?0:.5,mp:j%2?8:12,ct:j>=2?5:0})))}
+function treeCost174(l){return Math.ceil(l/20)}
+function raise174(c,t){let s=tree174(c);check(Number.isInteger(t)&&t>=0&&t<3&&s.lv[t]<100,'ツリー上限');let l=s.lv[t]+1,n=treeCost174(l);check((c.items?.['スキルオーブ']||0)>=n,'オーブ不足');let blood=l===61||l===81;check(!blood||(c.items?.['エオスの血']||0)>0,'エオスの血不足');c.items['スキルオーブ']-=n;if(blood)c.items['エオスの血']--;s.lv[t]=l}
+function learn174(c,id){let s=tree174(c),k=catalog174(c).find(x=>x.id===id);check(k&&s.lv[k.t]>=k.need,'未解放');let l=s.skills[id]||0;check(l<30,'強化上限');check((c.items?.['スキルオーブ']||0)>=1,'オーブ不足');c.items['スキルオーブ']--;s.skills[id]=l+1}
+function slot174(c,i,id){let s=tree174(c);check(Number.isInteger(i)&&i>=0&&i<7&&(id===-1||s.skills[id]>0),'登録不可');s.slots[i]=id===-1?null:id}
+function skill174(f,k){let c=profile161(f),s=tree174(c);if(k<2)return SK162[k];let id=k-2,a=catalog174(c).find(x=>x.id===id);return a&&s.skills[id]?{...a,mult:a.mult*(1+.02*(s.skills[id]-1))}:null}
+function tests174(){let c={hero:0,items:{'スキルオーブ':10}};raise174(c,0);learn174(c,0);slot174(c,6,0);let blocked=false;try{learn174(c,1)}catch{blocked=true}return [tree174(c).lv[0]===1,tree174(c).skills[0]===1,tree174(c).slots[6]===0,blocked,c.items['スキルオーブ']===8,TREES174.length===10].map(x=>x?'PASS':'FAIL').join(' / ')}
