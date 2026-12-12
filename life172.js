@@ -1,0 +1,8 @@
+const LIFE172=['採掘','採取','伐採','釣り','鍛冶','工芸','裁縫','錬金術','料理'],RAW172=['鉱石','薬草','原木','魚'],REC172=[['精錬材',{鉱石:3}],['加工木材',{原木:3}],['繊維布',{薬草:3}],['HPポーション',{薬草:2}],['焼き魚',{魚:2,原木:1}]],GOODS172=[...RAW172,'精錬材','加工木材','繊維布','焼き魚'];
+function life172(c,i){check(Number.isInteger(i)&&i>=0&&i<9,'技能不正');c.life172??=Array.from({length:9},()=>({lv:1,xp:0}));return c.life172[i]}
+function rank172(l){return [1,15,30,45,60,75,90].filter(x=>x<=l).length}
+function xp172(c,i,n){let s=life172(c,i);s.xp+=n;while(s.lv<100&&s.xp>=s.lv*10){s.xp-=s.lv*10;s.lv++}if(s.lv===100)s.xp=0}
+function nodes172(f){if(FIELD_MAPS[f.id].hub||f.id==='mine')return [];return RAW172.map((item,i)=>({item,i,x:30+i*40,y:30+i*25})).filter(n=>f.valid(n.x,n.y))}
+function gather172(w,c,f,i){let n=nodes172(f).find(n=>n.i===i);check(n&&Math.hypot(f.x-n.x,f.y-n.y)<=5,'資源地点へ接近してください');let s=life172(c,i),key=f.id+':'+i;w.nodes172??={};check((w.nodes172[key]??0)<=w.clock,'資源再生待ち');let count=rank172(s.lv);check((c.items?.[n.item]||0)+count<=9999,'所持上限');credit171(c,n.item,count);w.nodes172[key]=w.clock+60000;xp172(c,i,10);return count}
+function craft172(c,i){check(i>=4&&i<9&&Number.isInteger(i),'技能不正');let [item,mat]=REC172[i-4];check(Object.entries(mat).every(([k,n])=>(c.items?.[k]||0)>=n),'素材不足');check((c.items?.[item]||0)<(Object.hasOwn(SHOP170,item)?999:9999),'所持上限');for(let [k,n] of Object.entries(mat))credit171(c,k,-n);credit171(c,item,1);xp172(c,i,20);return item}
+function tests172(){let c={items:{鉱石:3}},w={clock:0},f={id:'K01',x:30,y:30,valid:()=>true};gather172(w,c,f,0);let blocked=false;try{gather172(w,c,f,0)}catch{blocked=true}craft172(c,4);return [c.items.鉱石===1,c.items.精錬材===1,blocked,life172(c,0).lv===2,life172(c,4).lv===2,rank172(90)===7].map(x=>x?'PASS':'FAIL').join(' / ')}
