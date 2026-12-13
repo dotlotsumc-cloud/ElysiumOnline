@@ -1,0 +1,447 @@
+{
+  "version": "0.10.0",
+  "status": "prototype",
+  "source": "AI generated 12 independent poses; checkerboard removed; common scale, anchor and mirrored direction",
+  "files": {
+    "grass-slime.webp": {
+      "size": [
+        512,
+        768
+      ],
+      "bytes": 203654,
+      "git_blob_sha": "19ef052602898f44e6f8fc6cdac8b4aa1c353140",
+      "sha256": "7f0a382385588afded141a496c0e9bd984cde365016dcc0e14ab296628293285"
+    }
+  },
+  "cell": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    119
+  ],
+  "animations": {
+    "down_left": {
+      "idle": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            0,
+            0,
+            128,
+            128
+          ],
+          [
+            128,
+            0,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 400,
+        "loop": true
+      },
+      "move": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            256,
+            0,
+            128,
+            128
+          ],
+          [
+            384,
+            0,
+            128,
+            128
+          ],
+          [
+            0,
+            128,
+            128,
+            128
+          ],
+          [
+            128,
+            128,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 140,
+        "loop": true
+      },
+      "attack": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            256,
+            128,
+            128,
+            128
+          ],
+          [
+            384,
+            128,
+            128,
+            128
+          ],
+          [
+            0,
+            256,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 130,
+        "loop": false
+      },
+      "hit": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            128,
+            256,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 160,
+        "loop": false
+      },
+      "death": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            256,
+            256,
+            128,
+            128
+          ],
+          [
+            384,
+            256,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 240,
+        "loop": false
+      }
+    },
+    "down_right": {
+      "idle": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            0,
+            384,
+            128,
+            128
+          ],
+          [
+            128,
+            384,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 400,
+        "loop": true
+      },
+      "move": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            256,
+            384,
+            128,
+            128
+          ],
+          [
+            384,
+            384,
+            128,
+            128
+          ],
+          [
+            0,
+            512,
+            128,
+            128
+          ],
+          [
+            128,
+            512,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 140,
+        "loop": true
+      },
+      "attack": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            256,
+            512,
+            128,
+            128
+          ],
+          [
+            384,
+            512,
+            128,
+            128
+          ],
+          [
+            0,
+            640,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 130,
+        "loop": false
+      },
+      "hit": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            128,
+            640,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 160,
+        "loop": false
+      },
+      "death": {
+        "atlas": "grass-slime.webp",
+        "frames": [
+          [
+            256,
+            640,
+            128,
+            128
+          ],
+          [
+            384,
+            640,
+            128,
+            128
+          ]
+        ],
+        "frame_ms": 240,
+        "loop": false
+      }
+    }
+  },
+  "source_pose_details": [
+    {
+      "source_index": 0,
+      "bbox": [
+        90,
+        132,
+        282,
+        270
+      ],
+      "rendered_box": [
+        26,
+        64,
+        77,
+        55
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 1,
+      "bbox": [
+        88,
+        107,
+        282,
+        270
+      ],
+      "rendered_box": [
+        25,
+        54,
+        78,
+        65
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 2,
+      "bbox": [
+        80,
+        152,
+        290,
+        270
+      ],
+      "rendered_box": [
+        22,
+        72,
+        84,
+        47
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 3,
+      "bbox": [
+        83,
+        91,
+        265,
+        254
+      ],
+      "rendered_box": [
+        28,
+        46,
+        73,
+        65
+      ],
+      "lift_px": 8
+    },
+    {
+      "source_index": 4,
+      "bbox": [
+        93,
+        48,
+        282,
+        215
+      ],
+      "rendered_box": [
+        26,
+        39,
+        76,
+        67
+      ],
+      "lift_px": 13
+    },
+    {
+      "source_index": 5,
+      "bbox": [
+        49,
+        136,
+        318,
+        268
+      ],
+      "rendered_box": [
+        10,
+        66,
+        108,
+        53
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 6,
+      "bbox": [
+        80,
+        94,
+        289,
+        268
+      ],
+      "rendered_box": [
+        22,
+        49,
+        84,
+        70
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 7,
+      "bbox": [
+        5,
+        107,
+        308,
+        260
+      ],
+      "rendered_box": [
+        4,
+        58,
+        121,
+        61
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 8,
+      "bbox": [
+        86,
+        122,
+        303,
+        267
+      ],
+      "rendered_box": [
+        21,
+        61,
+        87,
+        58
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 9,
+      "bbox": [
+        70,
+        109,
+        304,
+        270
+      ],
+      "rendered_box": [
+        17,
+        55,
+        94,
+        64
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 10,
+      "bbox": [
+        47,
+        103,
+        296,
+        270
+      ],
+      "rendered_box": [
+        14,
+        52,
+        100,
+        67
+      ],
+      "lift_px": 0
+    },
+    {
+      "source_index": 11,
+      "bbox": [
+        38,
+        194,
+        318,
+        274
+      ],
+      "rendered_box": [
+        8,
+        87,
+        112,
+        32
+      ],
+      "lift_px": 0
+    }
+  ],
+  "validation": {
+    "distinct_original_poses": 12,
+    "all_24_cells_nonempty": true,
+    "cell_outer_edges_transparent": true,
+    "lossless_visible_rgba": true,
+    "windows_test": false
+  },
+  "monster": "grass_slime",
+  "direction_note": "down_left = source view; down_right = horizontal mirror; rear and remaining directions not made"
+}
