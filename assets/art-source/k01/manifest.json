@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "prototype",
   "map": "K01",
   "projection": "ground textures unprojected; sprites upright",
@@ -102,7 +102,7 @@
     },
     {
       "id": "prop_meadow_tree_01",
-      "atlas": "sprites.webp",
+      "atlas": "props.webp",
       "rect": [
         0,
         0,
@@ -118,7 +118,7 @@
     },
     {
       "id": "prop_meadow_shrub_01",
-      "atlas": "sprites.webp",
+      "atlas": "props.webp",
       "rect": [
         256,
         0,
@@ -134,7 +134,7 @@
     },
     {
       "id": "prop_meadow_rock_01",
-      "atlas": "sprites.webp",
+      "atlas": "props.webp",
       "rect": [
         384,
         0,
@@ -150,10 +150,10 @@
     },
     {
       "id": "mob_slime_grass_idle_01",
-      "atlas": "sprites.webp",
+      "atlas": "monsters.webp",
       "rect": [
-        256,
-        128,
+        0,
+        0,
         128,
         128
       ],
@@ -166,10 +166,10 @@
     },
     {
       "id": "mob_wolf_idle_01",
-      "atlas": "sprites.webp",
+      "atlas": "monsters.webp",
       "rect": [
-        384,
         128,
+        0,
         128,
         128
       ],
@@ -226,7 +226,9 @@
     "sprites.webp": "423c036a78e9be88bc2bfb409760109d6714fae33263a5920ce44902b7a2e0b0",
     "terrain.webp": "449379487e1a3461122515cc57f65edb3bea099dffb5f0ce0ad0a3e9d87ddc2d",
     "roads.webp": "3eb61a5a76a815a2dc4e55db9955e056a4627a322a904660112b2341db02c2d3",
-    "monster-motion.webp": "e29c41801db4469868693f1d1aa842ada707319415c469a4db8148b197c52801"
+    "monster-motion.webp": "e29c41801db4469868693f1d1aa842ada707319415c469a4db8148b197c52801",
+    "props.webp": "a67569af85c87057261a369e1dc9b347f3ca20ffa0e7ca27b9db435cb32716d3",
+    "monsters.webp": "aaa0fafd573f2d0e2f5e0627dec7b8d73277f9d1cc56274b91c911f893c67d77"
   },
   "road_tiles": {
     "atlas": "roads.webp",
@@ -448,5 +450,23 @@
       }
     },
     "quality": "transform-only static source; not independent direction or gait art; no attack/hit/death"
+  },
+  "layer_policy": {
+    "ground": [
+      "terrain.webp",
+      "roads.webp"
+    ],
+    "props": [
+      "props.webp"
+    ],
+    "walls": [],
+    "monsters": [
+      "monsters.webp",
+      "monster-motion.webp"
+    ],
+    "shared": "../biomes/manifest.json",
+    "deprecated": [
+      "sprites.webp"
+    ]
   }
 }

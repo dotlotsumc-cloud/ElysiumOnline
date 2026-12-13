@@ -1,0 +1,467 @@
+{
+  "version": "0.4.0",
+  "status": "prototype",
+  "source": "cropped from prior AI-generated design sheet; not original standalone drawings",
+  "ground_projection": "unprojected square",
+  "layers": {
+    "biome-props.webp": [
+      {
+        "id": "forest_pine",
+        "rect": [
+          0,
+          0,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          239
+        ],
+        "kind": "prop",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "forest_stump",
+        "rect": [
+          256,
+          0,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          239
+        ],
+        "kind": "prop",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "forest_log",
+        "rect": [
+          512,
+          0,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          239
+        ],
+        "kind": "prop",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "forest_mushroom",
+        "rect": [
+          768,
+          0,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          239
+        ],
+        "kind": "prop",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "cave_rock",
+        "rect": [
+          0,
+          256,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          239
+        ],
+        "kind": "prop",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "cave_crystal",
+        "rect": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          239
+        ],
+        "kind": "prop",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "ruins_stairs",
+        "rect": [
+          512,
+          256,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          239
+        ],
+        "kind": "prop",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "forest_flower",
+        "rect": [
+          768,
+          256,
+          256,
+          256
+        ],
+        "anchor": [
+          128,
+          239
+        ],
+        "kind": "prop",
+        "status": "crop_prototype"
+      }
+    ],
+    "biome-walls.webp": [
+      {
+        "id": "cave_wall",
+        "rect": [
+          0,
+          0,
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          119
+        ],
+        "kind": "wall",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "ruins_wall",
+        "rect": [
+          128,
+          0,
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          119
+        ],
+        "kind": "wall",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "forest_cliff",
+        "rect": [
+          256,
+          0,
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          119
+        ],
+        "kind": "wall",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "sand_cliff",
+        "rect": [
+          384,
+          0,
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          119
+        ],
+        "kind": "wall",
+        "status": "crop_prototype"
+      }
+    ],
+    "biome-monsters.webp": [
+      {
+        "id": "spirit_green",
+        "rect": [
+          0,
+          0,
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          119
+        ],
+        "kind": "monster",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "guardian_stone",
+        "rect": [
+          128,
+          0,
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          119
+        ],
+        "kind": "monster",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "slime_blue",
+        "rect": [
+          256,
+          0,
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          119
+        ],
+        "kind": "monster",
+        "status": "crop_prototype"
+      },
+      {
+        "id": "slime_red",
+        "rect": [
+          384,
+          0,
+          128,
+          128
+        ],
+        "anchor": [
+          64,
+          119
+        ],
+        "kind": "monster",
+        "status": "crop_prototype"
+      }
+    ],
+    "biome-ground.webp": [
+      {
+        "id": "forest_ground_01",
+        "rect": [
+          0,
+          0,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "forest",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "forest_ground_02",
+        "rect": [
+          64,
+          0,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "forest",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "forest_ground_03",
+        "rect": [
+          128,
+          0,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "forest",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "sand_ground_01",
+        "rect": [
+          0,
+          64,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "sand",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "sand_ground_02",
+        "rect": [
+          64,
+          64,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "sand",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "sand_ground_03",
+        "rect": [
+          128,
+          64,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "sand",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "snow_ground_01",
+        "rect": [
+          0,
+          128,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "snow",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "snow_ground_02",
+        "rect": [
+          64,
+          128,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "snow",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "snow_ground_03",
+        "rect": [
+          128,
+          128,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "snow",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "cave_ground_01",
+        "rect": [
+          0,
+          192,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "cave",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "cave_ground_02",
+        "rect": [
+          64,
+          192,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "cave",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "cave_ground_03",
+        "rect": [
+          128,
+          192,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "cave",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "ruins_ground_01",
+        "rect": [
+          0,
+          256,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "ruins",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "ruins_ground_02",
+        "rect": [
+          64,
+          256,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "ruins",
+        "same_tile_opposite_edges_equal": true
+      },
+      {
+        "id": "ruins_ground_03",
+        "rect": [
+          128,
+          256,
+          64,
+          64
+        ],
+        "kind": "ground",
+        "biome": "ruins",
+        "same_tile_opposite_edges_equal": true
+      }
+    ]
+  },
+  "sha256": {
+    "biome-ground.webp": "82375aef37ac0f1ba6d6bf6c6ac1b4ac38c09fdd7c37a287f53d37c6aad8bf3f",
+    "biome-props.webp": "5434793fb162dd951745cafa187ed03d0fec35455272bb09fa5104f8b57ae4d7",
+    "biome-walls.webp": "3710ab25df88a7f8148cbc9051c2e6a1059084e496dd565e7dd65293f46af570",
+    "biome-monsters.webp": "fbdf2d864e9d74e60bf6e8a427e7fe9932cf6edd7f661defcdb50e361e1f8f70"
+  },
+  "layer_order": "ground first, then Y-sort upright props, walls and actors together by foot anchor; optional foreground overlay last",
+  "sizes": {
+    "biome-ground.webp": [
+      192,
+      320
+    ],
+    "biome-props.webp": [
+      1024,
+      512
+    ],
+    "biome-walls.webp": [
+      512,
+      128
+    ],
+    "biome-monsters.webp": [
+      512,
+      128
+    ]
+  },
+  "validation": {
+    "ground_self_repeat": "opposite RGB edges equal before lossless encoding; different variants not guaranteed to match",
+    "walls": "manual silhouette mask; cliff block samples, not modular full wall kits",
+    "props": "hard-alpha crop samples; outline quality pending",
+    "monsters": "static sample only"
+  }
+}
