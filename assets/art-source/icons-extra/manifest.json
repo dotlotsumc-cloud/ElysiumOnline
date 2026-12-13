@@ -1,0 +1,812 @@
+{
+  "version": "0.7.0",
+  "status": "prototype",
+  "files": {
+    "weapons.webp": {
+      "size": [
+        384,
+        192
+      ],
+      "bytes": 42752,
+      "sha256": "48491b1d8c4dfff475c3b02d4db99bb3f8b47556e8fcfd9daf3ff33f11c2f517",
+      "git_blob_sha": "84cee28eed4d1b039dc786627b72c8494a267cca"
+    },
+    "accessories.webp": {
+      "size": [
+        192,
+        64
+      ],
+      "bytes": 11904,
+      "sha256": "8ff6b69a692459f477c9379ff019df250177ce3fdd7747d6fcb6547799fc75fa",
+      "git_blob_sha": "2d0f26db88daadaebb479b0c7e84377af9b4acd8"
+    },
+    "attributes.webp": {
+      "size": [
+        448,
+        64
+      ],
+      "bytes": 14174,
+      "sha256": "8580139d910cfeba4f7a56326e3b7a7042cd493ed034d626f94bcc8408616970",
+      "git_blob_sha": "0b893f0d21c1afc3ecca60b2c30bc79be35e5859"
+    },
+    "statuses.webp": {
+      "size": [
+        256,
+        128
+      ],
+      "bytes": 16260,
+      "sha256": "1bca1e2db3fbf555881df5a022a10c25e713c2a0777593131547d8dad38ea2c8",
+      "git_blob_sha": "791bafbdfd3f48f9ebfa7cdffe246840edace331"
+    },
+    "map-ui.webp": {
+      "size": [
+        256,
+        128
+      ],
+      "bytes": 15172,
+      "sha256": "bc57f9797aa18d51ad7d9b502fd42728c1ac8d6267c936ad4f1f6568aa78b78c",
+      "git_blob_sha": "3006e7d8161a6eb2c106bdec5e7af5e41e61c691"
+    },
+    "effects-extra.webp": {
+      "size": [
+        512,
+        256
+      ],
+      "bytes": 104834,
+      "sha256": "02ac9601496f7084b07f0d7a0d35f75b0a9a36227bf5e2f5f3e246eed5dfacb1",
+      "git_blob_sha": "d30f277dc578c9eee314a8379fd96c92014c5ce8"
+    }
+  },
+  "assets": [
+    {
+      "id": "weapon_icon_katana",
+      "label_ja": "刀",
+      "atlas": "weapons.webp",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_dual",
+      "label_ja": "双剣",
+      "atlas": "weapons.webp",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_whip",
+      "label_ja": "鞭",
+      "atlas": "weapons.webp",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_axe",
+      "label_ja": "斧",
+      "atlas": "weapons.webp",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_rapier",
+      "label_ja": "細剣",
+      "atlas": "weapons.webp",
+      "rect": [
+        256,
+        0,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_spear",
+      "label_ja": "槍",
+      "atlas": "weapons.webp",
+      "rect": [
+        320,
+        0,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "v0.6.0_reuse"
+    },
+    {
+      "id": "weapon_icon_gun",
+      "label_ja": "物理銃",
+      "atlas": "weapons.webp",
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_dagger",
+      "label_ja": "短剣",
+      "atlas": "weapons.webp",
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_staff",
+      "label_ja": "魔杖",
+      "atlas": "weapons.webp",
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "v0.6.0_reuse"
+    },
+    {
+      "id": "weapon_icon_holy_staff",
+      "label_ja": "聖杖",
+      "atlas": "weapons.webp",
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_fan",
+      "label_ja": "扇",
+      "atlas": "weapons.webp",
+      "rect": [
+        256,
+        64,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_hammer",
+      "label_ja": "ハンマー",
+      "atlas": "weapons.webp",
+      "rect": [
+        320,
+        64,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_long",
+      "label_ja": "長剣",
+      "atlas": "weapons.webp",
+      "rect": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "v0.6.0_reuse"
+    },
+    {
+      "id": "weapon_icon_short",
+      "label_ja": "短刀",
+      "atlas": "weapons.webp",
+      "rect": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_magic",
+      "label_ja": "魔剣",
+      "atlas": "weapons.webp",
+      "rect": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_ritual",
+      "label_ja": "儀礼剣",
+      "atlas": "weapons.webp",
+      "rect": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "weapon_icon_magic_gun",
+      "label_ja": "魔装銃",
+      "atlas": "weapons.webp",
+      "rect": [
+        256,
+        128,
+        64,
+        64
+      ],
+      "kind": "weapon_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "item_icon_gloves",
+      "label_ja": "手",
+      "atlas": "accessories.webp",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "item_icon_regalia",
+      "label_ja": "レガリア",
+      "atlas": "accessories.webp",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "item_icon_artifact",
+      "label_ja": "アーティファクト",
+      "atlas": "accessories.webp",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "attribute_icon_fire",
+      "label_ja": "火",
+      "atlas": "attributes.webp",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "kind": "attribute_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "attribute_icon_water",
+      "label_ja": "水",
+      "atlas": "attributes.webp",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "kind": "attribute_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "attribute_icon_wind",
+      "label_ja": "風",
+      "atlas": "attributes.webp",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "kind": "attribute_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "attribute_icon_earth",
+      "label_ja": "土",
+      "atlas": "attributes.webp",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "kind": "attribute_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "attribute_icon_light",
+      "label_ja": "光",
+      "atlas": "attributes.webp",
+      "rect": [
+        256,
+        0,
+        64,
+        64
+      ],
+      "kind": "attribute_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "attribute_icon_dark",
+      "label_ja": "闇",
+      "atlas": "attributes.webp",
+      "rect": [
+        320,
+        0,
+        64,
+        64
+      ],
+      "kind": "attribute_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "attribute_icon_neutral",
+      "label_ja": "無",
+      "atlas": "attributes.webp",
+      "rect": [
+        384,
+        0,
+        64,
+        64
+      ],
+      "kind": "attribute_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "status_icon_stun",
+      "label_ja": "スタン",
+      "atlas": "statuses.webp",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "kind": "status_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "status_icon_freeze",
+      "label_ja": "凍結",
+      "atlas": "statuses.webp",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "kind": "status_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "status_icon_sleep",
+      "label_ja": "睡眠",
+      "atlas": "statuses.webp",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "kind": "status_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "status_icon_paralysis",
+      "label_ja": "麻痺",
+      "atlas": "statuses.webp",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "kind": "status_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "status_icon_poison",
+      "label_ja": "毒",
+      "atlas": "statuses.webp",
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "kind": "status_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "status_icon_burn",
+      "label_ja": "火傷",
+      "atlas": "statuses.webp",
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kind": "status_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "status_icon_bleed",
+      "label_ja": "出血",
+      "atlas": "statuses.webp",
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "kind": "status_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "status_icon_slow",
+      "label_ja": "鈍足",
+      "atlas": "statuses.webp",
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "kind": "status_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "ui_icon_portal",
+      "label_ja": "ポータル",
+      "atlas": "map-ui.webp",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "kind": "ui_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "ui_icon_quest_available",
+      "label_ja": "クエスト",
+      "atlas": "map-ui.webp",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "kind": "ui_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "ui_icon_quest_complete",
+      "label_ja": "完了",
+      "atlas": "map-ui.webp",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "kind": "ui_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "ui_icon_gather",
+      "label_ja": "採集",
+      "atlas": "map-ui.webp",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "kind": "ui_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "ui_icon_shop",
+      "label_ja": "商店",
+      "atlas": "map-ui.webp",
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "kind": "ui_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "ui_icon_boss",
+      "label_ja": "ボス",
+      "atlas": "map-ui.webp",
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kind": "ui_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "ui_icon_target",
+      "label_ja": "対象",
+      "atlas": "map-ui.webp",
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "kind": "ui_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "ui_icon_home",
+      "label_ja": "拠点",
+      "atlas": "map-ui.webp",
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "kind": "ui_icon",
+      "source": "procedural_icon"
+    },
+    {
+      "id": "effect_thrust",
+      "label_ja": "突き",
+      "atlas": "effects-extra.webp",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "source": "procedural_effect_static",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_fire",
+      "label_ja": "火",
+      "atlas": "effects-extra.webp",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "source": "procedural_effect_static",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_water",
+      "label_ja": "水",
+      "atlas": "effects-extra.webp",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "source": "procedural_effect_static",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_wind",
+      "label_ja": "風",
+      "atlas": "effects-extra.webp",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "source": "procedural_effect_static",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_earth",
+      "label_ja": "土",
+      "atlas": "effects-extra.webp",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "source": "procedural_effect_static",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_light",
+      "label_ja": "光",
+      "atlas": "effects-extra.webp",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "source": "procedural_effect_static",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_dark",
+      "label_ja": "闇",
+      "atlas": "effects-extra.webp",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "source": "procedural_effect_static",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_heal",
+      "label_ja": "回復",
+      "atlas": "effects-extra.webp",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "source": "procedural_effect_static",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    }
+  ],
+  "weapon_mapping_basis": "elysium/core.js EQ_WEAPONS at 0518f7970aee1bd5a9c144a9d823c64017f5dedb",
+  "implemented_status_confirmed": [
+    "stun",
+    "freeze",
+    "sleep",
+    "paralysis"
+  ],
+  "status_candidates": [
+    "poison",
+    "burn",
+    "bleed",
+    "slow"
+  ],
+  "attributes_basis": "design proposal / established design: fire,water,wind,earth,light,dark,neutral; runtime mapping unconfirmed",
+  "weapon_mapping": {
+    "刀": "weapon_icon_katana",
+    "双剣": "weapon_icon_dual",
+    "鞭": "weapon_icon_whip",
+    "斧": "weapon_icon_axe",
+    "細剣": "weapon_icon_rapier",
+    "槍": "weapon_icon_spear",
+    "物理銃": "weapon_icon_gun",
+    "短剣": "weapon_icon_dagger",
+    "魔杖": "weapon_icon_staff",
+    "聖杖": "weapon_icon_holy_staff",
+    "扇": "weapon_icon_fan",
+    "ハンマー": "weapon_icon_hammer",
+    "長剣": "weapon_icon_long",
+    "短刀": "weapon_icon_short",
+    "魔剣": "weapon_icon_magic",
+    "儀礼剣": "weapon_icon_ritual",
+    "魔装銃": "weapon_icon_magic_gun"
+  },
+  "slot_mapping": {
+    "武器": "weapon_mapping",
+    "サブ": "../npc-ui/manifest.json#item_icon_shield",
+    "兜": "../npc-ui/manifest.json#item_icon_helmet",
+    "鎧": "../npc-ui/manifest.json#item_icon_armor",
+    "手": "item_icon_gloves",
+    "背中": "../npc-ui/manifest.json#item_icon_cloak",
+    "足": "../npc-ui/manifest.json#item_icon_boots",
+    "指輪": "../npc-ui/manifest.json#item_icon_ring",
+    "レガリア": "item_icon_regalia",
+    "アーティファクト": "item_icon_artifact"
+  },
+  "slot_mapping_note": "汎用フォールバック。サブは盾の見本であり全サブ装備が盾であるとの仕様ではない。",
+  "validation": "lossless WebP: decoded alpha and visible RGBA equal to source; all declared cells nonempty; no Windows in-game test"
+}
