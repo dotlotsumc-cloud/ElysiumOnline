@@ -1,0 +1,606 @@
+{
+  "version": "0.6.0",
+  "status": "prototype",
+  "source": "cropped from prior AI-generated art boards, background removed and normalized; not final artwork",
+  "files": {
+    "npc.webp": {
+      "size": [
+        640,
+        256
+      ],
+      "bytes": 123606,
+      "sha256": "4f0f9e0255e73b1f5e3ec22e9309b37d31df363cccc88add4348a9ea009ecdca",
+      "git_blob_sha": "915e9ccb71bf094188fe73aa0ac16904b1a86653"
+    },
+    "items.webp": {
+      "size": [
+        448,
+        192
+      ],
+      "bytes": 101136,
+      "sha256": "d3c72e09f3825e269c82e36f84cee7a1a60d9c0bcb0d139203b815eb533c9a49",
+      "git_blob_sha": "825c857dc26edfe6a2a80dfc9a605805ba182fca"
+    },
+    "skills.webp": {
+      "size": [
+        256,
+        128
+      ],
+      "bytes": 53168,
+      "sha256": "f0202c9d7297563b776d15792a7e9677a7e25099909b3810f65f1a61616c9abd",
+      "git_blob_sha": "7ff18342bac7afb3047c6ec7ef97bc5161ca5e8b"
+    },
+    "effects.webp": {
+      "size": [
+        512,
+        128
+      ],
+      "bytes": 67480,
+      "sha256": "935f840a8025760fcf2b3fc8c954186b19ae344d326e29f42487da2500333692",
+      "git_blob_sha": "4dc9d889872c19e273ca7917f8a061f6f1d7d712"
+    }
+  },
+  "assets": [
+    {
+      "id": "npc_merchant",
+      "atlas": "npc.webp",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_blacksmith",
+      "atlas": "npc.webp",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_innkeeper",
+      "atlas": "npc.webp",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_priest",
+      "atlas": "npc.webp",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_adventurer",
+      "atlas": "npc.webp",
+      "rect": [
+        512,
+        0,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_researcher",
+      "atlas": "npc.webp",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_townsman",
+      "atlas": "npc.webp",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_townswoman",
+      "atlas": "npc.webp",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_guard",
+      "atlas": "npc.webp",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "npc_quest_npc",
+      "atlas": "npc.webp",
+      "rect": [
+        512,
+        128,
+        128,
+        128
+      ],
+      "kind": "npc",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "source_only",
+      "animation": "static"
+    },
+    {
+      "id": "item_icon_sword",
+      "atlas": "items.webp",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_spear",
+      "atlas": "items.webp",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_staff",
+      "atlas": "items.webp",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_bow",
+      "atlas": "items.webp",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_helmet",
+      "atlas": "items.webp",
+      "rect": [
+        256,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_armor",
+      "atlas": "items.webp",
+      "rect": [
+        320,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_cloak",
+      "atlas": "items.webp",
+      "rect": [
+        384,
+        0,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_boots",
+      "atlas": "items.webp",
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_ring",
+      "atlas": "items.webp",
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_gem_blue",
+      "atlas": "items.webp",
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_spellbook",
+      "atlas": "items.webp",
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_potion_hp",
+      "atlas": "items.webp",
+      "rect": [
+        256,
+        64,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_bread",
+      "atlas": "items.webp",
+      "rect": [
+        320,
+        64,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_herb",
+      "atlas": "items.webp",
+      "rect": [
+        384,
+        64,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_ore",
+      "atlas": "items.webp",
+      "rect": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_crystal_blue",
+      "atlas": "items.webp",
+      "rect": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_potion_mp",
+      "atlas": "items.webp",
+      "rect": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_potion_sp",
+      "atlas": "items.webp",
+      "rect": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_meat",
+      "atlas": "items.webp",
+      "rect": [
+        256,
+        128,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_gold",
+      "atlas": "items.webp",
+      "rect": [
+        320,
+        128,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "item_icon_shield",
+      "atlas": "items.webp",
+      "rect": [
+        384,
+        128,
+        64,
+        64
+      ],
+      "kind": "item_icon"
+    },
+    {
+      "id": "skill_icon_slash",
+      "atlas": "skills.webp",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "kind": "skill_icon",
+      "background": "opaque illustration, no UI frame"
+    },
+    {
+      "id": "skill_icon_ice",
+      "atlas": "skills.webp",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "kind": "skill_icon",
+      "background": "opaque illustration, no UI frame"
+    },
+    {
+      "id": "skill_icon_lightning",
+      "atlas": "skills.webp",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "kind": "skill_icon",
+      "background": "opaque illustration, no UI frame"
+    },
+    {
+      "id": "skill_icon_heal",
+      "atlas": "skills.webp",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "kind": "skill_icon",
+      "background": "opaque illustration, no UI frame"
+    },
+    {
+      "id": "skill_icon_fire",
+      "atlas": "skills.webp",
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "kind": "skill_icon",
+      "background": "opaque illustration, no UI frame"
+    },
+    {
+      "id": "skill_icon_wind",
+      "atlas": "skills.webp",
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kind": "skill_icon",
+      "background": "opaque illustration, no UI frame"
+    },
+    {
+      "id": "skill_icon_dark",
+      "atlas": "skills.webp",
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "kind": "skill_icon",
+      "background": "opaque illustration, no UI frame"
+    },
+    {
+      "id": "skill_icon_guard",
+      "atlas": "skills.webp",
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "kind": "skill_icon",
+      "background": "opaque illustration, no UI frame"
+    },
+    {
+      "id": "effect_slash_arc",
+      "atlas": "effects.webp",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_impact",
+      "atlas": "effects.webp",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_ice_crystal",
+      "atlas": "effects.webp",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    },
+    {
+      "id": "effect_magic_circle",
+      "atlas": "effects.webp",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "kind": "effect",
+      "anchor": [
+        64,
+        64
+      ],
+      "animation": "static_only"
+    }
+  ]
+}
