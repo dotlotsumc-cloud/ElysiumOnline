@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "prototype",
   "map": "K01",
   "projection": "ground textures unprojected; sprites upright",
@@ -224,6 +224,229 @@
   },
   "sha256": {
     "sprites.webp": "423c036a78e9be88bc2bfb409760109d6714fae33263a5920ce44902b7a2e0b0",
-    "terrain.webp": "449379487e1a3461122515cc57f65edb3bea099dffb5f0ce0ad0a3e9d87ddc2d"
+    "terrain.webp": "449379487e1a3461122515cc57f65edb3bea099dffb5f0ce0ad0a3e9d87ddc2d",
+    "roads.webp": "3eb61a5a76a815a2dc4e55db9955e056a4627a322a904660112b2341db02c2d3",
+    "monster-motion.webp": "e29c41801db4469868693f1d1aa842ada707319415c469a4db8148b197c52801"
+  },
+  "road_tiles": {
+    "atlas": "roads.webp",
+    "size": [
+      256,
+      256
+    ],
+    "cell": [
+      64,
+      64
+    ],
+    "bitmask": {
+      "N": 1,
+      "E": 2,
+      "S": 4,
+      "W": 8
+    },
+    "direction": "unprojected map axes: north=negative y, east=positive x",
+    "tiles": [
+      {
+        "mask": 0,
+        "rect": [
+          0,
+          0,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 1,
+        "rect": [
+          64,
+          0,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 2,
+        "rect": [
+          128,
+          0,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 3,
+        "rect": [
+          192,
+          0,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 4,
+        "rect": [
+          0,
+          64,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 5,
+        "rect": [
+          64,
+          64,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 6,
+        "rect": [
+          128,
+          64,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 7,
+        "rect": [
+          192,
+          64,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 8,
+        "rect": [
+          0,
+          128,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 9,
+        "rect": [
+          64,
+          128,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 10,
+        "rect": [
+          128,
+          128,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 11,
+        "rect": [
+          192,
+          128,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 12,
+        "rect": [
+          0,
+          192,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 13,
+        "rect": [
+          64,
+          192,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 14,
+        "rect": [
+          128,
+          192,
+          64,
+          64
+        ]
+      },
+      {
+        "mask": 15,
+        "rect": [
+          192,
+          192,
+          64,
+          64
+        ]
+      }
+    ],
+    "validated_adjacent_pairs": 256,
+    "edge_max_rgb_difference": 0,
+    "source": "v0.2.0 nearest-neighbor preview grass and dirt pixels; standalone tile family"
+  },
+  "monster_motion": {
+    "atlas": "monster-motion.webp",
+    "size": [
+      768,
+      512
+    ],
+    "cell": [
+      128,
+      128
+    ],
+    "anchor": [
+      64,
+      119
+    ],
+    "rows": [
+      {
+        "monster": "slime",
+        "direction": "source"
+      },
+      {
+        "monster": "slime",
+        "direction": "mirrored"
+      },
+      {
+        "monster": "wolf",
+        "direction": "source_left"
+      },
+      {
+        "monster": "wolf",
+        "direction": "mirrored_right"
+      }
+    ],
+    "animations": {
+      "idle": {
+        "columns": [
+          0,
+          1
+        ],
+        "frame_ms": 400,
+        "loop": true
+      },
+      "movement_test": {
+        "columns": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "frame_ms": 140,
+        "loop": true
+      }
+    },
+    "quality": "transform-only static source; not independent direction or gait art; no attack/hit/death"
   }
 }
