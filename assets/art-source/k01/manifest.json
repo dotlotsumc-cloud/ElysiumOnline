@@ -1,0 +1,229 @@
+{
+  "version": "0.2.0",
+  "status": "prototype",
+  "map": "K01",
+  "projection": "ground textures unprojected; sprites upright",
+  "assets": [
+    {
+      "id": "grass",
+      "atlas": "terrain.webp",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "kind": "ground",
+      "seamless_candidate": true
+    },
+    {
+      "id": "dirt",
+      "atlas": "terrain.webp",
+      "rect": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "kind": "ground",
+      "seamless_candidate": true
+    },
+    {
+      "id": "water",
+      "atlas": "terrain.webp",
+      "rect": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "kind": "ground",
+      "seamless_candidate": true
+    },
+    {
+      "id": "path_patch",
+      "atlas": "terrain.webp",
+      "rect": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "kind": "ground",
+      "seamless_candidate": false
+    },
+    {
+      "id": "shore_south",
+      "atlas": "terrain.webp",
+      "rect": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "kind": "ground",
+      "seamless_candidate": false
+    },
+    {
+      "id": "shore_west",
+      "atlas": "terrain.webp",
+      "rect": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "kind": "ground",
+      "seamless_candidate": false
+    },
+    {
+      "id": "shore_north",
+      "atlas": "terrain.webp",
+      "rect": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "kind": "ground",
+      "seamless_candidate": false
+    },
+    {
+      "id": "shore_east",
+      "atlas": "terrain.webp",
+      "rect": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "kind": "ground",
+      "seamless_candidate": false
+    },
+    {
+      "id": "prop_meadow_tree_01",
+      "atlas": "sprites.webp",
+      "rect": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "kind": "prop",
+      "anchor": [
+        128,
+        239
+      ],
+      "direction": null
+    },
+    {
+      "id": "prop_meadow_shrub_01",
+      "atlas": "sprites.webp",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "kind": "prop",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": null
+    },
+    {
+      "id": "prop_meadow_rock_01",
+      "atlas": "sprites.webp",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "kind": "prop",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": null
+    },
+    {
+      "id": "mob_slime_grass_idle_01",
+      "atlas": "sprites.webp",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "kind": "monster",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "single"
+    },
+    {
+      "id": "mob_wolf_idle_01",
+      "atlas": "sprites.webp",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "kind": "monster",
+      "anchor": [
+        64,
+        119
+      ],
+      "direction": "single"
+    }
+  ],
+  "edge_rgb_mae_after_encoding": {
+    "grass": {
+      "left_right_mae": 0,
+      "top_bottom_mae": 0
+    },
+    "dirt": {
+      "left_right_mae": 0,
+      "top_bottom_mae": 0
+    },
+    "water": {
+      "left_right_mae": 0,
+      "top_bottom_mae": 0
+    }
+  },
+  "animation_preview": {
+    "slime_idle": {
+      "type": "transform_only",
+      "duration_ms": 800,
+      "keyframes": [
+        {
+          "t": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "t": 0.5,
+          "scaleX": 1.06,
+          "scaleY": 0.94
+        },
+        {
+          "t": 1,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "pivot": "anchor"
+    },
+    "wolf_idle": {
+      "type": "static"
+    }
+  },
+  "sha256": {
+    "sprites.webp": "423c036a78e9be88bc2bfb409760109d6714fae33263a5920ce44902b7a2e0b0",
+    "terrain.webp": "449379487e1a3461122515cc57f65edb3bea099dffb5f0ce0ad0a3e9d87ddc2d"
+  }
+}
