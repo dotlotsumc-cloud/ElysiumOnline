@@ -1,5 +1,5 @@
 {
-  "version": "0.11.0",
+  "version": "0.12.0",
   "status": "prototype",
   "source": "AI generated 12 independent poses; checkerboard removed; common scale, anchor and mirrored direction",
   "files": {
@@ -29,6 +29,51 @@
       "bytes": 208056,
       "sha256": "40ad981c31200d6a2ffaa4603b5d7b682d9141473d2934fc2735dcb901bdf144",
       "git_blob_sha": "79b7a80ab7a9075f79c96f6925e10bdc94cc9d05"
+    },
+    "snow-slime.webp": {
+      "size": [
+        512,
+        768
+      ],
+      "bytes": 96992,
+      "sha256": "38cf0daeb2d7e3d6244a5a0d22dac3baf487ed9a14f639f380730c279afce3f2",
+      "git_blob_sha": "ff44950aa17895978dbc360f2ef2ee15352bb9a1"
+    },
+    "desert-slime.webp": {
+      "size": [
+        512,
+        768
+      ],
+      "bytes": 95940,
+      "sha256": "b2f08ac0b7a7d40f92a36c2e445559ce7a61f1721de3517aa53260c3d083f623",
+      "git_blob_sha": "97f95a37e1179214fc1b2d708d46504aa99da2ee"
+    },
+    "jewel-slime.webp": {
+      "size": [
+        512,
+        768
+      ],
+      "bytes": 90282,
+      "sha256": "5600212f15640f1398f4099e768f4b5aad72e0d65bd5ceb99dbc1fa8845f4bbc",
+      "git_blob_sha": "183f4ecd4ec8cee380b6e067a5848944fed8b840"
+    },
+    "desert-wolf.webp": {
+      "size": [
+        512,
+        768
+      ],
+      "bytes": 213186,
+      "sha256": "0431cea4a51d5965e4ac809ebcebefa4d93f6b94e7d96f9a5daff5de67f26168",
+      "git_blob_sha": "ba806cc67a2c4b9b3542294db8fa4e94a83d356a"
+    },
+    "black-wolf.webp": {
+      "size": [
+        512,
+        768
+      ],
+      "bytes": 192406,
+      "sha256": "427c51accb6420d47f58528aa86afb05e6e24f8501d75da6de8fbf34d1bf5d3f",
+      "git_blob_sha": "df1dbe36dd7ed1142d9d018ceec441062ef43fff"
     }
   },
   "cell": [
@@ -910,6 +955,1136 @@
       },
       "variant_of": "wolf",
       "previous_static_design": "../monster-extra/manifest.json"
+    },
+    "snow_slime": {
+      "variant_of": "grass_slime",
+      "source": "re-extracted from same original 12 AI poses; recolor and optional crystal; not pixel-identical to old atlas",
+      "change": "cool pale blue-purple palette",
+      "classification": "non_boss_variant",
+      "animations": {
+        "down_left": {
+          "idle": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                0,
+                0,
+                128,
+                128
+              ],
+              [
+                128,
+                0,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                256,
+                0,
+                128,
+                128
+              ],
+              [
+                384,
+                0,
+                128,
+                128
+              ],
+              [
+                0,
+                128,
+                128,
+                128
+              ],
+              [
+                128,
+                128,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                256,
+                128,
+                128,
+                128
+              ],
+              [
+                384,
+                128,
+                128,
+                128
+              ],
+              [
+                0,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                128,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                256,
+                256,
+                128,
+                128
+              ],
+              [
+                384,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        },
+        "down_right": {
+          "idle": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                0,
+                384,
+                128,
+                128
+              ],
+              [
+                128,
+                384,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                256,
+                384,
+                128,
+                128
+              ],
+              [
+                384,
+                384,
+                128,
+                128
+              ],
+              [
+                0,
+                512,
+                128,
+                128
+              ],
+              [
+                128,
+                512,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                256,
+                512,
+                128,
+                128
+              ],
+              [
+                384,
+                512,
+                128,
+                128
+              ],
+              [
+                0,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                128,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "snow-slime.webp",
+            "frames": [
+              [
+                256,
+                640,
+                128,
+                128
+              ],
+              [
+                384,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        }
+      }
+    },
+    "desert_slime": {
+      "variant_of": "grass_slime",
+      "source": "re-extracted from same original 12 AI poses; recolor and optional crystal; not pixel-identical to old atlas",
+      "change": "warm yellow-brown palette",
+      "classification": "non_boss_variant",
+      "animations": {
+        "down_left": {
+          "idle": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                0,
+                0,
+                128,
+                128
+              ],
+              [
+                128,
+                0,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                256,
+                0,
+                128,
+                128
+              ],
+              [
+                384,
+                0,
+                128,
+                128
+              ],
+              [
+                0,
+                128,
+                128,
+                128
+              ],
+              [
+                128,
+                128,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                256,
+                128,
+                128,
+                128
+              ],
+              [
+                384,
+                128,
+                128,
+                128
+              ],
+              [
+                0,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                128,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                256,
+                256,
+                128,
+                128
+              ],
+              [
+                384,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        },
+        "down_right": {
+          "idle": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                0,
+                384,
+                128,
+                128
+              ],
+              [
+                128,
+                384,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                256,
+                384,
+                128,
+                128
+              ],
+              [
+                384,
+                384,
+                128,
+                128
+              ],
+              [
+                0,
+                512,
+                128,
+                128
+              ],
+              [
+                128,
+                512,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                256,
+                512,
+                128,
+                128
+              ],
+              [
+                384,
+                512,
+                128,
+                128
+              ],
+              [
+                0,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                128,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "desert-slime.webp",
+            "frames": [
+              [
+                256,
+                640,
+                128,
+                128
+              ],
+              [
+                384,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        }
+      }
+    },
+    "jewel_slime": {
+      "variant_of": "grass_slime",
+      "source": "re-extracted from same original 12 AI poses; recolor and optional crystal; not pixel-identical to old atlas",
+      "change": "blue-purple palette with small crystal, omitted on final death pose",
+      "classification": "non_boss_variant",
+      "animations": {
+        "down_left": {
+          "idle": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                0,
+                0,
+                128,
+                128
+              ],
+              [
+                128,
+                0,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                256,
+                0,
+                128,
+                128
+              ],
+              [
+                384,
+                0,
+                128,
+                128
+              ],
+              [
+                0,
+                128,
+                128,
+                128
+              ],
+              [
+                128,
+                128,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                256,
+                128,
+                128,
+                128
+              ],
+              [
+                384,
+                128,
+                128,
+                128
+              ],
+              [
+                0,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                128,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                256,
+                256,
+                128,
+                128
+              ],
+              [
+                384,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        },
+        "down_right": {
+          "idle": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                0,
+                384,
+                128,
+                128
+              ],
+              [
+                128,
+                384,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                256,
+                384,
+                128,
+                128
+              ],
+              [
+                384,
+                384,
+                128,
+                128
+              ],
+              [
+                0,
+                512,
+                128,
+                128
+              ],
+              [
+                128,
+                512,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                256,
+                512,
+                128,
+                128
+              ],
+              [
+                384,
+                512,
+                128,
+                128
+              ],
+              [
+                0,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                128,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "jewel-slime.webp",
+            "frames": [
+              [
+                256,
+                640,
+                128,
+                128
+              ],
+              [
+                384,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        }
+      }
+    },
+    "desert_wolf": {
+      "variant_of": "wolf",
+      "source": "recolor of existing wolf.webp",
+      "change": "sand-colored fur",
+      "classification": "non_boss_variant",
+      "animations": {
+        "down_left": {
+          "idle": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                0,
+                0,
+                128,
+                128
+              ],
+              [
+                128,
+                0,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                256,
+                0,
+                128,
+                128
+              ],
+              [
+                384,
+                0,
+                128,
+                128
+              ],
+              [
+                0,
+                128,
+                128,
+                128
+              ],
+              [
+                128,
+                128,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                256,
+                128,
+                128,
+                128
+              ],
+              [
+                384,
+                128,
+                128,
+                128
+              ],
+              [
+                0,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                128,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                256,
+                256,
+                128,
+                128
+              ],
+              [
+                384,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        },
+        "down_right": {
+          "idle": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                0,
+                384,
+                128,
+                128
+              ],
+              [
+                128,
+                384,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                256,
+                384,
+                128,
+                128
+              ],
+              [
+                384,
+                384,
+                128,
+                128
+              ],
+              [
+                0,
+                512,
+                128,
+                128
+              ],
+              [
+                128,
+                512,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                256,
+                512,
+                128,
+                128
+              ],
+              [
+                384,
+                512,
+                128,
+                128
+              ],
+              [
+                0,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                128,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "desert-wolf.webp",
+            "frames": [
+              [
+                256,
+                640,
+                128,
+                128
+              ],
+              [
+                384,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        }
+      }
+    },
+    "black_wolf": {
+      "variant_of": "wolf",
+      "source": "recolor of existing wolf.webp",
+      "change": "dark blue-gray fur",
+      "classification": "non_boss_variant",
+      "animations": {
+        "down_left": {
+          "idle": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                0,
+                0,
+                128,
+                128
+              ],
+              [
+                128,
+                0,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                256,
+                0,
+                128,
+                128
+              ],
+              [
+                384,
+                0,
+                128,
+                128
+              ],
+              [
+                0,
+                128,
+                128,
+                128
+              ],
+              [
+                128,
+                128,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                256,
+                128,
+                128,
+                128
+              ],
+              [
+                384,
+                128,
+                128,
+                128
+              ],
+              [
+                0,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                128,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                256,
+                256,
+                128,
+                128
+              ],
+              [
+                384,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        },
+        "down_right": {
+          "idle": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                0,
+                384,
+                128,
+                128
+              ],
+              [
+                128,
+                384,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                256,
+                384,
+                128,
+                128
+              ],
+              [
+                384,
+                384,
+                128,
+                128
+              ],
+              [
+                0,
+                512,
+                128,
+                128
+              ],
+              [
+                128,
+                512,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                256,
+                512,
+                128,
+                128
+              ],
+              [
+                384,
+                512,
+                128,
+                128
+              ],
+              [
+                0,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                128,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "black-wolf.webp",
+            "frames": [
+              [
+                256,
+                640,
+                128,
+                128
+              ],
+              [
+                384,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        }
+      }
     }
   },
   "additional_validation": {
@@ -923,7 +2098,21 @@
     "grass_slime": 24,
     "wolf": 24,
     "snow_wolf": 24,
-    "total": 72
+    "total": 192,
+    "snow_slime": 24,
+    "desert_slime": 24,
+    "jewel_slime": 24,
+    "desert_wolf": 24,
+    "black_wolf": 24
   },
-  "schema_note": "animations is legacy grass_slime; additional_monsters holds wolf and snow_wolf. Existing grass slime coordinates unchanged."
+  "schema_note": "animations is legacy grass_slime; additional_monsters holds wolf, snow_wolf and five new non-boss variants. Previous coordinates retained.",
+  "variant_validation": {
+    "new_cells": 120,
+    "nonempty": true,
+    "cell_outer_edges_transparent": true,
+    "lossless_visible_rgba_after_palette_quantization": true,
+    "palette_colors_max": 128,
+    "independent_new_poses": 0,
+    "windows_test": false
+  }
 }
