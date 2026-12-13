@@ -37,7 +37,7 @@ function createBattle(config, enemy, seed) {
   player.label=name;
   player.angle=-Math.PI/4;
   player.valid=(x,y)=>x>=7&&y>=7&&x<=57&&y<=57;
-  const target={t:enemy.slice(),x:42,y:22,hx:42,hy:22,hp:enemy[2],state:'追跡',phase:0,victim:player};
+  const target={t:enemy.slice(),x:42,y:22,hx:42,hy:22,hp:mobSpec({t:enemy}).hp,state:'追跡',phase:0,victim:player};
   player.mobs=[target];
   reset156(player);
   const engine=new Engine({rng:seed>>>0 || 1});
@@ -71,10 +71,10 @@ function stepBattle(run) {
   const weapon=player.profile.weapon, armor=player.profile.gear[3];
   const weaponWasActive=weapon && active175(weapon), armorWasActive=armor && active175(armor);
   player.moving=false;
-  if(!player.motion && !player.cast162) {
+  if(!player.motion && !player.cast162 && !stopped177(player,player.clock)) {
     const dx=target.x-player.x,dy=target.y-player.y,range=Math.hypot(dx,dy);
     if(range>.01) player.angle=Math.atan2(dy,dx);
-    if(range>4.6) {
+    if(range>playerRange(player,run.tactic==='skills'?0:-1)) {
       player.step(dx,dy,dt);
       player.moving=true;
     } else {
@@ -83,7 +83,7 @@ function stepBattle(run) {
     }
   }
   const wasCasting=Boolean(player.cast162);
-  tick155(player,dt,run.context.time);
+  tick155(player,dt,run.context.time,run.context.roll);
   combat156(player,dt,run.context);
   player.clock=run.context.time/1000;
   trackAttackPose(player,previousAttack);
@@ -185,7 +185,7 @@ function paintBattleHUD() {
     +'<div><div class="combatant-name"><strong>'+safeText(player.label)+'</strong><small>Lv.'+player.profile.level+'</small></div>'
     +meter('HP',player.hp,player.maxHP,'#a7c790')+meter('MP',player.mp,player.maxMP,'#83b3c9')+'</div>';
   $('battle-enemy').innerHTML='<div><div class="combatant-name"><strong>'+safeText(target.t[0])+'</strong><small>Lv.'+target.t[1]+'</small></div>'
-    +meter('HP',target.hp,target.t[2],'#e69078')+'</div>';
+    +meter('HP',target.hp,mobSpec(target).hp,'#e69078')+'</div>';
   const status=run?.outcome;
   const running=Boolean(run&&!status);
   const labels={win:'勝利',loss:'敗北',timeout:'時間切れ',stopped:'終了'};

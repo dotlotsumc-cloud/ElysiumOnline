@@ -465,7 +465,7 @@ function actorDecision(actor) {
     actor.aiState = '範囲攻撃';
     return [0, 0];
   }
-  if (distance <= 4.7) {
+  if (distance <= playerRange(actor)) {
     if (actor.mp > actor.maxMP * .3 && (actor.clock >= actor.ready) && e.roll() < .16) request162(actor, 0);
     else request162(actor, -1);
     actor.aiState = '交戦中';
@@ -494,45 +494,16 @@ function updateMap(map) {
     actor.moving = false;
     const [dx, dy] = actorDecision(actor);
     if (actor.id !== map.id) continue;
-    if (actor.hp > 0 && !actor.motion && !actor.cast162 && (dx || dy)) {
+    if (actor.hp > 0 && !stopped177(actor,map.clock) && !actor.motion && !actor.cast162 && (dx || dy)) {
       const x = actor.x, y = actor.y;
       actor.step(...steer158(actor, [dx, dy]), dt);
       actor.moving = Math.hypot(actor.x-x, actor.y-y) > .01;
       if (actor.moving) actor.angle = Math.atan2(actor.y-y, actor.x-x);
     }
   }
+  refill155(map,()=>e.roll());
   for (const mob of map.mobs) {
-    if (mob.hp <= 0) {
-      if (map.clock >= mob.respawn) {
-        mob.x = mob.hx;
-        mob.y = mob.hy;
-        mob.hp = mob.t[2];
-        mob.state = '徘徊';
-        mob.next = map.clock + 1;
-        mob.victim = null;
-        mob.status177 = null;
-      }
-      continue;
-    }
-    const victim = mob.victim;
-    if (victim && (victim.hp <= 0 || victim.id !== map.id || Math.hypot(victim.x-mob.hx, victim.y-mob.hy) > mob.t[4])) {
-      mob.victim = null;
-      mob.state = '帰還';
-    }
-    if (!mob.victim && mob.state !== '帰還') {
-      let best = mob.t[3] ** 2;
-      for (const actor of map.cpus) {
-        if (actor.hp <= 0 || Math.abs(actor.x-mob.x) > mob.t[3] || Math.abs(actor.y-mob.y) > mob.t[3]) continue;
-        const distance = (actor.x-mob.x)**2 + (actor.y-mob.y)**2;
-        if (distance <= best) {
-          best = distance;
-          mob.victim = actor;
-        }
-      }
-    }
-    const { x = 1e6, y = 1e6 } = mob.victim || {};
-    tick155({ clock: map.clock, x, y, mobs: [mob], valid }, dt, e.s.clock);
-    if (mob.state === '帰還') mob.victim = null;
+    updateEnemy155(mob,map.cpus,valid,map.clock,dt,e.s.clock,()=>e.roll());
   }
   for (const actor of actors) {
     if (actor.id !== map.id || actor.clock >= map.clock) continue;

@@ -1,6 +1,7 @@
 // Elysium Online Rev.192 simulation routines used by the CPU observer.
 // Source: https://github.com/dotlotsumc-cloud/ElysiumOnline/blob/1608887f6eb8532b09abd74b5ad063ab08a9c377/index.html
 const STAT=['STAB','HACK','INT','MND','DEF','DEX','AGI'];
+const ELEMENTS=['火','水','風','土','雷','光','闇','無'];
 const HEROES=[['セシル',['物理複合','斬り','魔剣'],[[.8,.8,0,0,.6,.5,.3],[.5,1,0,0,.8,.5,.2],[0,.8,.8,0,.6,.5,.3]]],['カルオス',['物理複合','斬り','突き'],[[.8,.8,0,0,.5,.5,.4],[.5,1,0,0,.7,.5,.3],[1,.5,0,0,.3,.5,.7]]],['リリアーデ',['双剣','祈りの剣'],[[.5,1,0,0,.2,.5,.8],[0,.8,0,.8,.5,.5,.4]]],['ラヴィアン',['恋魔法','愛魔法'],[[0,0,1,.5,.4,.5,.6],[0,0,.5,1,.2,.5,.8]]],['ゼロ',['槍術','水槍'],[[1,.5,0,0,.7,.5,.3],[1,.5,0,0,.2,.5,.8]]],['リオーラ',['鞭','炎舞'],[[.5,1,0,0,.2,.5,.8],[0,0,.5,1,.2,.5,.8]]],['アイ',['物理銃','魔装銃'],[[1,.5,0,0,.7,.5,.3],[.8,0,.8,0,.4,.5,.5]]],['ゾ・ラウ',['狂獣','鉄壁'],[[.5,1,0,0,.4,.5,.6],[0,0,.5,1,.8,.5,.2]]],['ノワール',['突き','物理複合'],[[1,.5,0,0,.2,.5,.8],[.8,.8,0,0,.2,.5,.7]]],['ミィ',['暴走','守護'],[[0,0,1,.5,.2,.5,.8],[0,0,.5,1,.8,.5,.2]]]];
 function bp(l){let b=5;for(let i=2;i<=l;i++)b+=2+Math.ceil(i/30);return b}
 function cost(p){let n=0;for(let i=0;i<p;i++)n+=1+Math.floor((i+10)/32);return n}
@@ -45,6 +46,15 @@ const TABLE168=[[1,300,45,10,5,3],[6,700,90,25,12,8],[12,1500,160,60,22,15],[20,
 function stats168(l){let a=TABLE168.slice().reverse().find(v=>v[0]<=l)||TABLE168[0],b=TABLE168.find(v=>v[0]>l)||a,t=a===b?0:(l-a[0])/(b[0]-a[0]);return a.slice(1).map((v,i)=>Math.floor(v+(b[i+1]-v)*t))}
 function init168(){for(let j=0;j<2;j++)for(let i=0;i<15;i++){let id=(j?'R':'K')+String(i+1).padStart(2,'0'),name=ZONES168[j][i],lv=LEVEL168[i],end=LEVEL168[i+1];if(i)FIELD_MAPS[id]={name,lv,size:256,walls:[[80,40,24,90],[160,150,55,20]]};terrain153[id]=terrain153[j?'R01':'K01'];let types=['スライム',j?'雪狼':'ウルフ','精霊'].map((n,k)=>{let l=Math.floor(lv+(end-lv)*k/2);return [name+'の'+n,l,stats168(l)[0],8,35,5+k,'normal']});types.push([name+'のエリート',end,stats168(end)[0]*6,15,70,7,'elite']);if([28,52,75,105,125,165,190,210].includes(end))types.push([name+'の守護者',end,stats168(end)[0]*60,25,100,8,'boss']);MOB155[id]=types}}
 init168();
+// Individual monster overrides: hp, base/extra equipment, hit/eva/crit, attack, ranged, passive, element, statusBoost, immune, skills.
+const MOB_CONFIG=Object.create(null);
+const MONSTER_NORMAL_SKILL=Object.freeze({name:'通常攻撃',mult:1,hits:1,critMult:2.5,ct:3});
+function mobSpec(m){const t=m.t,k=t[6],l=t[1],v=MOB_CONFIG[t[0]]||{},[,atk,def,hit,eva]=stats168(l);const attack=v.attack??(/精霊/.test(t[0])?'INT':'STAB'),dual=attack==='HACK+INT',main=attack==='INT'?2:attack==='HACK+INT'?1:0;const base=Array(6).fill(0);base[main]=Math.max(0,Math.round((atk*(k==='boss'?1.6:k==='elite'?1.35:1)-(dual?8:7)*l)/(dual?8:10)));base[4]=base[5]=Math.max(0,Math.round((def*(k==='boss'?1.5:k==='elite'?1.3:1)-4*l)/6));return {hp:t[2],attack,ranged:/精霊/.test(t[0]),passive:false,element:'無',statusBoost:0,immune:[],base,extra:Array(6).fill(0),hit:Math.max(0,Math.floor(hit*(k==='boss'?1.15:k==='elite'?1.1:1))-l),eva:Math.max(0,eva-l),crit:l>=190?12:3,...v};}
+function mobRange(m){return mobSpec(m).ranged?22:10}
+function mobDetect(m){return mobSpec(m).ranged?24:18}
+function playerRange(f,k=-1){const p=profile161(f),weapon=p.weapon?.type??CAST[p.hero||0]?.[3];const normal=['物理銃','魔装銃','魔杖','聖杖'].includes(weapon)?22:12;return k<0?normal:skill174(f,k)?.range??normal}
+function attackDefense(type,pd,md){return type==='magic'?md:type==='mixed'?(pd+md)/2:pd}
+function attackKind(a,b,dual){return dual&&((a<2)!==(b<2))?'mixed':a>=2?'magic':'physical'}
 const HUB169=[['カンクルー','レイレイ大神殿','ルシス','ラムルル'],['帝都ラーグ','北方要塞都市','極寒山脈鉱山都市','極北調査拠点']];
 const LINKS169={};function link169(a,b){(LINKS169[a]??=[]).push(b);(LINKS169[b]??=[]).push(a)}
 for(let j=0;j<2;j++){let p=j?'R':'K';for(let i=1;i<=15;i++){let id=p+String(i).padStart(2,'0');if(i<15)link169(id,p+String(i+1).padStart(2,'0'))}for(let i=0;i<4;i++){let id=p+'H'+(i+1);FIELD_MAPS[id]={name:HUB169[j][i],lv:1,size:256,walls:[],hub:true};terrain153[id]={ground:['#aaa49a','#b8b1a6','#99958c','#b0aba1'],detail:['#d5cec0','#77746c','#c2b9aa'],road:'#d1c4ae'};MOB155[id]=[];link169(id,p+String([1,6,10,13][i]).padStart(2,'0'))}}
@@ -105,13 +115,20 @@ function skill174(f,k){let c=profile161(f),s=tree174(c);if(k<2)return SK162[k];l
 
 
 
-function spawn155(f){let types=MOB155[f.id],out=[];if(!types?.length)return out;for(let i=0;i<18;i++){let t=types[f.id==='mine'?(i%6===0?1:0):(i===17&&types.length===5?4:i===16&&types.length>=4?3:i%Math.min(3,types.length))],x=35+(i*47)%190,y=35+(i*71)%190;if(!f.valid(x,y))continue;out.push({id:i,t,x,y,hx:x,hy:y,hp:t[2],state:'徘徊',phase:i*2.4})}return out}
-function tick155(f,dt,now){for(let m of f.mobs){if(m.hp<=0||stopped177(m,f.clock))continue;let [name,lv,hp,detect,leash,speed]=m.t,d=Math.hypot(f.x-m.x,f.y-m.y),home=Math.hypot(m.x-m.hx,m.y-m.hy);if(m.state==='帰還'){if(home<1){m.state='徘徊';m.hp=hp}}else if(home>leash||((m.state==='追跡'||m.state==='接近')&&Math.hypot(f.x-m.hx,f.y-m.hy)>leash))m.state='帰還';else if(d<=detect||m.state==='追跡'||m.state==='接近')m.state=d<=3?'接近':'追跡';let tx=m.hx,ty=m.hy;if(m.state==='追跡'){tx=f.x;ty=f.y}else if(m.state==='接近')continue;else if(m.state==='徘徊'){tx+=Math.cos(now/4000+m.phase)*6;ty+=Math.sin(now/4000+m.phase)*6}let dx=tx-m.x,dy=ty-m.y,n=Math.hypot(dx,dy);if(n<.05)continue;let step=Math.min(n,dt*speed*(m.state==='徘徊'?.35:1));dx*=step/n;dy*=step/n;if(f.valid(m.x+dx,m.y))m.x+=dx;if(f.valid(m.x,m.y+dy))m.y+=dy}}
+// Map defaults preserve the old valid slots and 15-second interval until map-specific design is supplied.
+function spawnConfig155(f){const types=MOB155[f.id];if(!types?.length)return null;const points=[],counts=Array(types.length).fill(0);for(let i=0;i<18;i++){const x=35+(i*47)%190,y=35+(i*71)%190;if(!f.valid(x,y))continue;points.push([x,y]);const j=f.id==='mine'?(i%6===0?1:0):(i===17&&types.length===5?4:i===16&&types.length>=4?3:i%Math.min(3,types.length));counts[j]++}return {points,counts,interval:15,...FIELD_MAPS[f.id].spawn};}
+function newMob155(t,id,point,roll){const [x,y]=point;return {id,t,x,y,hx:x,hy:y,hp:mobSpec({t}).hp,state:'徘徊',phase:roll()*Math.PI*2};}
+function spawn155(f){const cfg=spawnConfig155(f),out=[];if(!cfg?.points.length)return out;const roll=()=>e.roll();cfg.counts.forEach((n,i)=>{for(let j=0;j<n;j++)out.push(newMob155(MOB155[f.id][i],out.length,cfg.points[Math.floor(roll()*cfg.points.length)],roll))});f.nextMobId=out.length;f.nextSpawn=f.clock+cfg.interval;return out}
+function refill155(f,roll){const cfg=spawnConfig155(f);if(!cfg?.points.length||!cfg.interval)return;if(f.nextSpawn==null)f.nextSpawn=f.clock+cfg.interval;if(f.clock+1e-7<f.nextSpawn)return;f.nextSpawn+=cfg.interval*Math.max(1,Math.floor((f.clock-f.nextSpawn)/cfg.interval)+1);const live=f.mobs.filter(m=>m.hp>0),types=MOB155[f.id];f.nextMobId??=Math.max(-1,...f.mobs.map(m=>m.id))+1;cfg.counts.forEach((n,i)=>{let count=live.filter(m=>m.t[0]===types[i][0]).length;for(;count<n;count++)live.push(newMob155(types[i],f.nextMobId++,cfg.points[Math.floor(roll()*cfg.points.length)],roll))});f.mobs.splice(0,f.mobs.length,...live)}
+function recordMobHit(m,f,time,damage){m.damageHistory??=[];m.damageHistory.push({actor:f,time,damage});if(mobSpec(m).passive){m.attackers??=[];if(!m.attackers.includes(f))m.attackers.push(f);m.activated=true;}}
+function selectMobTarget(m,actors,clock){const distance=a=>Math.hypot(a.x-m.x,a.y-m.y),eligible=actors.filter(a=>a.hp>0&&distance(a)<=64),spec=mobSpec(m);m.damageHistory=(m.damageHistory||[]).filter(h=>clock-h.time<=30);if(spec.passive&&!m.activated){m.victim=null;return}const hits=new Map();for(const h of m.damageHistory)if(eligible.includes(h.actor))hits.set(h.actor,Math.max(hits.get(h.actor)||0,h.damage));const max=Math.max(0,...hits.values());const valid=a=>(hits.get(a)||0)*3>=max&&(!spec.passive||m.attackers?.includes(a));const old=m.victim,holding=eligible.includes(old);if(old&&!holding){m.victim=null;m.approaching=false;}if(holding&&clock+1e-7<(m.nextTargetCheck??0))return;if(!holding&&m.state==='帰還'&&!spec.passive)return;const range=holding?64:mobDetect(m);const candidates=eligible.filter(a=>distance(a)<=range&&valid(a)).sort((a,b)=>distance(a)-distance(b));m.victim=candidates[0]||null;m.nextTargetCheck=clock+3;if(m.victim!==old)m.approaching=false;if(!m.victim){if(old)m.state='帰還';if(spec.passive&&!eligible.some(valid)){m.activated=false;m.attackers=[];}}}
+function updateEnemy155(m,actors,valid,clock,dt,now,roll){if(m.hp<=0)return;updateStatus177(m,clock,m.t[1],roll);if(m.hp<=0)return;selectMobTarget(m,actors,clock);if(stopped177(m,clock))return;let tx=m.hx,ty=m.hy,speed=10;const a=m.victim;if(a){const d=Math.hypot(a.x-m.x,a.y-m.y);if(d>mobRange(m))m.approaching=true;if(m.approaching&&d<=7)m.approaching=false;if(!m.approaching){m.state='接近';return}m.state='追跡';tx=a.x;ty=a.y;speed=30;}else if(m.state==='帰還'){if(Math.hypot(m.x-tx,m.y-ty)<1){m.state='徘徊';if(['boss','elite','story'].includes(m.t[6]))m.hp=mobSpec(m).hp;}}else{m.state='徘徊';tx+=Math.cos(now/4000+m.phase)*10;ty+=Math.sin(now/4000+m.phase)*10;}const dx=tx-m.x,dy=ty-m.y,n=Math.hypot(dx,dy);if(n<.05)return;const step=Math.min(n,dt*speed);if(valid(m.x+dx/n*step,m.y))m.x+=dx/n*step;if(valid(m.x,m.y+dy/n*step))m.y+=dy/n*step;}
+function tick155(f,dt,now,roll=worldCombatRoll){for(const m of f.mobs)updateEnemy155(m,[f],(x,y)=>f.valid(x,y),now/1000,dt,now,roll)}
 
 function xpNeed157(l){return l>=210?0:(100*l+10*l*l+l*l*l)*(l>=200?10:1)}
 function reward157(c,m,roll,share=1,loot=true){let lv=m.t[1],xp=Math.max(1,Math.floor((10+lv*3)*Math.min(1,Math.max(.05,1-Math.max(0,c.level-lv-15)*.025)))),gold=Math.floor((10+2*lv+lv*lv)*(.8+.4*roll()));xp=Math.floor(xp*share);gold=loot?gold:0;c.xp=(c.xp||0)+xp;c.gold=(c.gold||0)+gold;c.items=c.items||{};let item=null;if(m.t[0]==='宝石スライム'&&roll()<.01)item=['穿晶石','斬晶石','魔晶石','聖晶石'][Math.floor(roll()*4)];else if(m.t[0]!=='ガーディアン'&&roll()<.15)item=m.t[0]+'の素材';if(!loot)item=null;if(item)c.items[item]=(c.items[item]||0)+1;if(loot){let rare=field167(c,m,roll);if(rare)item=rare;let eq=drop176(c,m,roll);if(eq)item=eq}let before=c.level;while(c.level<210&&c.xp>=xpNeed157(c.level)){c.xp-=xpNeed157(c.level);c.level++}if(c.level===210)c.xp=0;return {xp,gold,item,levels:c.level-before}}
 
-function cpu158(f){let live=f.mobs.filter(m=>m.hp>0),dist=m=>Math.hypot(m.x-f.x,m.y-f.y),near=live.filter(m=>Math.abs(m.x-f.x)<=16.5&&Math.abs(m.y-f.y)<=16.5),chasing=live.filter(m=>m.victim===f&&['追跡','接近'].includes(m.state));if(f.hp<=0){f.aiState='戦闘不能';return [0,0]}if(f.motion||f.cast162){f.aiState='攻撃中';return [0,0]}if(near.length>=3||(near.length&&f.hp<f.maxHP*.5)||(near.length&&chasing.length>=2&&f.clock-(f.aiSince||0)>8)){f.aiState='範囲攻撃';if(!attack156(f,true))request162(f,-1);return [0,0]}let candidates=live.filter(m=>!chasing.includes(m)&&m.t[0]!=='ガーディアン').sort((a,b)=>dist(a)-dist(b));let t=candidates[0];if(t&&chasing.length<3){f.aiState='集敵';if(!chasing.length)f.aiSince=f.clock;return [t.x-f.x,t.y-f.y]}if(near.length){f.aiState='範囲攻撃';if(!attack156(f,true)){if(dist(near[0])>5)return [near[0].x-f.x,near[0].y-f.y];request162(f,-1)}return [0,0]}t=chasing.sort((a,b)=>dist(a)-dist(b))[0];if(t){f.aiState='敵を誘導';return [t.x-f.x,t.y-f.y]}f.aiState='再出現待ち';return [0,0]}
+function cpu158(f){let live=f.mobs.filter(m=>m.hp>0),dist=m=>Math.hypot(m.x-f.x,m.y-f.y),near=live.filter(m=>Math.abs(m.x-f.x)<=16.5&&Math.abs(m.y-f.y)<=16.5),chasing=live.filter(m=>m.victim===f&&['追跡','接近'].includes(m.state));if(f.hp<=0){f.aiState='戦闘不能';return [0,0]}if(f.motion||f.cast162){f.aiState='攻撃中';return [0,0]}if(near.length>=3||(near.length&&f.hp<f.maxHP*.5)||(near.length&&chasing.length>=2&&f.clock-(f.aiSince||0)>8)){f.aiState='範囲攻撃';if(!attack156(f,true))request162(f,-1);return [0,0]}let candidates=live.filter(m=>!chasing.includes(m)&&m.t[0]!=='ガーディアン').sort((a,b)=>dist(a)-dist(b));let t=candidates[0];if(t&&chasing.length<3){f.aiState='集敵';if(!chasing.length)f.aiSince=f.clock;return [t.x-f.x,t.y-f.y]}if(near.length){f.aiState='範囲攻撃';if(!attack156(f,true)){if(dist(near[0])>playerRange(f))return [near[0].x-f.x,near[0].y-f.y];request162(f,-1)}return [0,0]}t=chasing.sort((a,b)=>dist(a)-dist(b))[0];if(t){f.aiState='敵を誘導';return [t.x-f.x,t.y-f.y]}f.aiState='再出現待ち';return [0,0]}
 function steer158(f,d){let n=Math.hypot(...d);if(n<.05)return [0,0];let a=Math.atan2(d[1],d[0]);for(let off of [0,.785,-.785,1.57,-1.57,2.35,-2.35,3.14]){let x=Math.cos(a+off),y=Math.sin(a+off);if(f.valid(f.x+x*2,f.y+y*2))return [x*10,y*10]}return [0,0]}
 
 function session185(p,t){let i=Number(p.account.split('-').pop())-1;return p.name.endsWith('-1')&&((Math.floor(t/1000)+i*37)%3600)<2400}
@@ -144,21 +161,22 @@ const RESOURCE181=[
 function resource181(c){let l=Math.max(1,Math.min(210,c.level||1)),h=c.hero||0,j=c.style||0,p=c.alloc||Array(7).fill(0);try{stats(l,h,j,p)}catch{p=Array(7).fill(0)}let [base,growth]=RESOURCE181[h]||RESOURCE181[0];let natural=growth.map(v=>Math.floor(v*(l-1))),manual=[50*p[4],10*p[2]+15*p[3],5*p[6]];return {base,natural,manual,total:base.map((v,i)=>v+natural[i]+manual[i])}}
 function syncSP181(f,max,full){let old=f.maxSP||100;f.sp=full?max:Math.max(0,Math.min(max,(f.sp??old)*max/old));f.maxSP=max}
 
-function power161(c){equipped175(c);let l=c.level||1,h=c.hero||0,j=c.style||0,s;try{s=stats(l,h,j,c.alloc||Array(7).fill(0)).base}catch{s=stats(l,h,j,Array(7).fill(0)).base}let buff=buffs163(c),g=growth164(c),z=g.b;let indices=[0,1,2,3].sort((a,b)=>HEROES[h][2][j][b]-HEROES[h][2][j][a]),[a,b]=indices,dual=HEROES[h][2][j][a]===.8;let gear=gear165(c,a,b),seal=seal165(c),reg=regalia180(c),res=resource181(c).total;s=s.map((x,i)=>Math.min(g.statCap,Math.floor((x+gear.stat[i]+seal[i])*(100+buff.stat+reg.stat)/100)));let tier=EQ_LEVELS.filter(x=>x<=l).pop(),base=Array(6).fill(0),extra=Array(6).fill(0);if(c.weapon&&c.weapon.l<=l){base=active175(c.weapon)?c.weapon.base:Array(6).fill(0);extra=active175(c.weapon)?c.weapon.extra:Array(6).fill(0)}base=base.map((v,i)=>v+5*z[i+4]+gear.sum[i]);let pd=4*s[4]+Math.floor(6*(base[4]+extra[4])*(1+buff.def/100)),md=4*s[3]+Math.floor(6*(base[5]+extra[5])*(1+buff.def/100));return {buff,g,gear,atk:eqAttack(s,base,extra,a,b,dual,1+buff.atk/100),holy:eqAttack(s,base,extra,3,2,false,1+buff.atk/100),pd,md,hit:Math.floor((s[5]+(c.weapon&&c.weapon.l<=l&&active175(c.weapon)?Math.floor(c.weapon.l*.05):0)+2*z[10]+gear.hit)*(1+reg.hit/100)),element:reg.element,eva:s[6]+(c.weapon&&c.weapon.l<=l&&active175(c.weapon)?Math.floor(c.weapon.l*.05):0)+2*z[11]+gear.eva,agi:s[6],crit:(c.weapon&&c.weapon.l<=l&&active175(c.weapon)?Math.floor(c.weapon.l*.025):0)+buff.crit+z[12]+gear.crit,hp:Math.floor(res[0]*g.resource*(1+.03*z[1]))+reg.hp,mp:Math.floor(res[1]*g.resource*(1+.03*z[2])),sp:Math.floor(res[2]*g.resource*(1+.03*z[3])),tier}}
+function power161(c){equipped175(c);let l=c.level||1,h=c.hero||0,j=c.style||0,s;try{s=stats(l,h,j,c.alloc||Array(7).fill(0)).base}catch{s=stats(l,h,j,Array(7).fill(0)).base}let buff=buffs163(c),g=growth164(c),z=g.b;let indices=[0,1,2,3].sort((a,b)=>HEROES[h][2][j][b]-HEROES[h][2][j][a]),[a,b]=indices,dual=HEROES[h][2][j][a]===.8;let gear=gear165(c,a,b),seal=seal165(c),reg=regalia180(c),res=resource181(c).total;s=s.map((x,i)=>Math.min(g.statCap,Math.floor((x+gear.stat[i]+seal[i])*(100+buff.stat+reg.stat)/100)));let tier=EQ_LEVELS.filter(x=>x<=l).pop(),base=Array(6).fill(0),extra=Array(6).fill(0);if(c.weapon&&c.weapon.l<=l){base=active175(c.weapon)?c.weapon.base:Array(6).fill(0);extra=active175(c.weapon)?c.weapon.extra:Array(6).fill(0)}base=base.map((v,i)=>v+5*z[i+4]+gear.sum[i]);let pd=4*s[4]+Math.floor(6*(base[4]+extra[4])*(1+buff.def/100)),md=4*s[3]+Math.floor(6*(base[5]+extra[5])*(1+buff.def/100));return {buff,g,gear,mnd:s[3],dex:s[5],attackType:attackKind(a,b,dual),atk:eqAttack(s,base,extra,a,b,dual,1+buff.atk/100),holy:eqAttack(s,base,extra,3,2,false,1+buff.atk/100),pd,md,hit:Math.floor((s[5]+(c.weapon&&c.weapon.l<=l&&active175(c.weapon)?Math.floor(c.weapon.l*.05):0)+2*z[10]+gear.hit)*(1+reg.hit/100)),element:reg.element,eva:s[6]+(c.weapon&&c.weapon.l<=l&&active175(c.weapon)?Math.floor(c.weapon.l*.05):0)+2*z[11]+gear.eva,agi:s[6],crit:(c.weapon&&c.weapon.l<=l&&active175(c.weapon)?Math.floor(c.weapon.l*.025):0)+buff.crit+z[12]+gear.crit,hp:Math.floor(res[0]*g.resource*(1+.03*z[1]))+reg.hp,mp:Math.floor(res[1]*g.resource*(1+.03*z[2])),sp:Math.floor(res[2]*g.resource*(1+.03*z[3])),tier}}
 function sync161(f,full=false){let p=power161(profile161(f)),old=f.maxHP||p.hp;f.power=p;f.moveStat=20+p.buff.move+p.gear.move+(profile161(f).gear?.[6]?.move&&active175(profile161(f).gear[6])?profile161(f).gear[6].move:0);f.maxHP=p.hp;f.hp=full?p.hp:Math.min(p.hp,(f.hp<=0?0:Math.max(0,f.hp+p.hp-old)));f.maxMP=p.mp;f.mp=full?p.mp:Math.min(p.mp,f.mp??p.mp);syncSP181(f,p.sp,full)}
-function mob161(m){let l=m.t[1],[hp,atk,def,hit,eva]=stats168(l),k=m.t[6],a=k==='boss'?1.6:k==='elite'?1.35:1,d=k==='boss'?1.5:k==='elite'?1.3:1;return {atk:Math.floor(atk*a),def:Math.floor(def*d),hit:Math.floor(hit*(k==='boss'?1.15:k==='elite'?1.1:1)),eva,agi:l,crit:l>=190?12:3}}
+function mob161(m){const l=m.t[1],s=STAT.map(()=>l),v=mobSpec(m),dual=v.attack==='HACK+INT',a=dual?1:v.attack==='INT'?2:0,b=dual?2:v.attack==='INT'?3:1;const [pd,md]=eqDefense(s,v.base,v.extra);return {stats:s,atk:eqAttack(s,v.base,v.extra,a,b,dual),pd,md,def:pd,hit:l+v.hit,eva:l+v.eva,agi:l,mnd:l,dex:l,crit:v.crit,attackType:attackKind(a,b,dual),element:v.element}}
 function chance161(h,e){return Math.max(15,Math.min(100,85+h-1.2*e))}
 function crit161(c,a,b){return Math.max(0,Math.min(100,c*2*a/Math.max(1,a+b)))}
 function worldCombatRoll(){return e.roll()}
-function incoming161(f,m,roll=worldCombatRoll){if(m.t[0]==='ガーディアン')return 50000;let p=f.power,q=mob161(m);if(roll()*100>=chance161(q.hit,p.eva))return 0;let d=Math.floor(Math.max(0,q.atk-Math.min(p.g.defCap,p.pd))*(1-eqCut(p.pd)/100));return roll()*100<crit161(q.crit,q.agi,p.agi)?Math.floor(d*1.5):d}
+function incoming161(f,m,roll=worldCombatRoll,skill=MONSTER_NORMAL_SKILL){if(m.t[0]==='ガーディアン')return 50000;const p=f.power,q=mob161(m);if(roll()*100>=chance161(q.hit,p.eva))return 0;const def=attackDefense(q.attackType,p.pd,p.md);let d=Math.floor(Math.max(0,q.atk-Math.min(p.g.defCap,def))*skill.mult*(1-eqCut(def)/100));return roll()*100<crit161(q.crit,q.agi,p.agi)?Math.floor(d*skill.critMult):d}
 
 const HERO177=['竜封呪','剣気','双星','恋魔法','静流・激流','陽封呪','弾種切替','怒り','薬学','パリパラ'];
 function state177(f){return f.hero177??={gauge:0,mode:0,until:0}}
 function activate177(f){let s=state177(f),i=profile161(f).hero||0;if(f.hp<=0||f.motion||f.cast162)return false;if([4,6].includes(i)){s.mode=(s.mode+1)%(i===4?2:4);return true}if(s.gauge<60)return false;s.gauge-=60;s.until=f.clock+10;return true}
 function bonus177(f){let s=state177(f),i=profile161(f).hero||0;return i===4?(s.mode?1.1:1.05):i===6?[1,.8,1.1,1.05][s.mode]:s.until>f.clock?1.15:1}
-function status177(m,k,now,duration){m.status177??={};m.status177[k]=Math.max(m.status177[k]||0,now+duration)}
+function status177(target,k,now,duration,options={}){if(target.t&&mobSpec(target).immune.includes(k))return false;const roll=options.roll??worldCombatRoll;if(roll()*100>=(options.chance??100)+(options.boost??0))return false;target.status177??={};target.status177[k]=Math.max(target.status177[k]||0,now+duration);target.resist177??={};target.resist177[k]={at:now+(target.t?1.2:.1)};if(options.damage>0){target.hp=Math.max(0,target.hp-options.damage);target.dot177??={};target.dot177[k]={damage:options.damage,interval:options.interval??Infinity,next:now+(options.interval??Infinity)};}return true}
+function updateStatus177(target,now,mnd,roll=worldCombatRoll){for(const k of Object.keys(target.status177||{})){const clear=()=>{delete target.status177[k];if(target.resist177)delete target.resist177[k];if(target.dot177)delete target.dot177[k];};if(target.status177[k]<=now){clear();continue;}const resist=target.resist177?.[k];if(resist&&now+1e-7>=resist.at){delete target.resist177[k];if(roll()*100<mnd/3){clear();continue;}}const dot=target.dot177?.[k];if(dot&&now+1e-7>=dot.next){target.hp=Math.max(0,target.hp-dot.damage);dot.next+=dot.interval;}}}
 function stopped177(m,now){return ['stun','freeze','sleep','paralysis'].some(k=>(m.status177?.[k]||0)>now)}
-function hit177(f,m,a,d){if(d<=0)return;let s=state177(f),i=profile161(f).hero||0;s.gauge=Math.min(100,s.gauge+5);if(a.k>=2&&s.until>f.clock&&!a.proc177?.has(m)){(a.proc177??=new Set()).add(m);if(e.roll()<.2)status177(m,'stun',f.clock,2)}}
+function hit177(f,m,a,d,roll=worldCombatRoll){if(d<=0)return;let s=state177(f);s.gauge=Math.min(100,s.gauge+5);if(a.k>=2&&s.until>f.clock&&!a.proc177?.has(m)){(a.proc177??=new Set()).add(m);status177(m,'stun',f.clock,2,{chance:20,boost:f.power.dex/3,roll})}}
 
 const CH178=[10,20,35,50,65,80,95,110,130,150,170,190];
 function story178(c){return c.story178??={cleared:0,stage:0,kills:0}}
@@ -179,7 +197,7 @@ function finish182(engine,c,run,mobs){if(run.cleared||run.owner!==c.id||!mobs.le
 function reset156(f){f.hero177=null;f.hp=f.maxHP=650;f.clock=0;f.lastFight169=-100;f.ready=0;f.motion=null;f.deadAt=null;f.kills=0;f.fx=[];f.log='戦闘待機';f.cast162=null;f.queue162=null;f.combo162=false;f.last162=null;f.cd162={};sync161(f,true);}
 function hit156(atk,def,mult,hit,crit,roll=Math.random,critMult=1.5,cap=9999){if(roll()*100>=hit)return 0;let d=Math.floor(Math.max(0,atk-def)*mult);if(roll()*100<crit)d=Math.floor(d*critMult);return Math.min(cap,Math.max(1,d))}
 const SK162=[{name:'単体攻撃',area:false,hits:6,mult:1,cast:1,motion:1.2,delay:.5,mp:12,ct:0},{name:'範囲攻撃',area:true,hits:3,mult:.7,cast:0,motion:.6,delay:0,mp:8,ct:0}];
-function request162(f,k){if(f.hp<=0)return false;let s=k<0?{name:'通常攻撃',area:false,hits:1,mult:1,cast:0,motion:.8,delay:.5,mp:0,ct:0}:skill174(f,k);if(!s)return false;if(f.motion||f.cast162){f.queue162=k;return false}let combo=f.last162!=null&&f.clock<f.ready&&(f.last162<0||k<0)&&f.ready-f.clock>=.1;if(f.clock<f.ready&&!combo){f.queue162=k;return false}if(f.mp<s.mp||f.clock<(f.cd162[k]||0))return false;let targets=f.mobs.filter(m=>m.hp>0&&(s.area?Math.abs(m.x-f.x)<=16.5&&Math.abs(m.y-f.y)<=16.5:Math.hypot(m.x-f.x,m.y-f.y)<=5)).sort((a,b)=>Math.hypot(a.x-f.x,a.y-f.y)-Math.hypot(b.x-f.x,b.y-f.y));if(!targets.length)return false;f.mp-=s.mp;f.target=null;f.combo162=combo;f.cast162={k,s,targets:s.area?targets:targets.slice(0,1),until:f.clock+.1+s.cast,damage:0};return true}
+function request162(f,k){if(f.hp<=0||stopped177(f,f.clock))return false;let s=k<0?{name:'通常攻撃',area:false,hits:1,mult:1,cast:0,motion:.8,delay:.5,mp:0,ct:0}:skill174(f,k);if(!s)return false;if(f.motion||f.cast162){f.queue162=k;return false}let combo=f.last162!=null&&f.clock<f.ready&&(f.last162<0||k<0)&&f.ready-f.clock>=.1;if(f.clock<f.ready&&!combo){f.queue162=k;return false}if(f.mp<s.mp||f.clock<(f.cd162[k]||0))return false;let targets=f.mobs.filter(m=>m.hp>0&&(s.area?Math.hypot(m.x-f.x,m.y-f.y)<=playerRange(f,k)&&Math.abs(m.x-f.x)<=16.5&&Math.abs(m.y-f.y)<=16.5:Math.hypot(m.x-f.x,m.y-f.y)<=playerRange(f,k))).sort((a,b)=>Math.hypot(a.x-f.x,a.y-f.y)-Math.hypot(b.x-f.x,b.y-f.y));if(!targets.length)return false;f.mp-=s.mp;f.target=null;f.combo162=combo;f.cast162={k,s,targets:s.area?targets:targets.slice(0,1),until:f.clock+.1+s.cast,damage:0};return true}
 function phase162(f){if(f.hp<=0){f.cast162=null;f.queue162=null;f.combo162=false;return}if(f.cast162&&f.clock>=f.cast162.until){let a=f.cast162;f.cast162=null;f.motion={k:a.k,until:f.clock+Math.max(.2,a.s.motion*(a.k<0?1:1-(f.power.buff.motion+f.power.g.b[16])/100)*(f.combo162?.5:1)),area:a.s.area,targets:a.targets,hits:a.s.hits,mult:a.s.mult*(f.combo162?1.1:1)};f.ready=f.motion.until+a.s.delay;f.last162=a.k;f.cd162[a.k]=f.clock+a.s.ct}if(!f.motion&&!f.cast162&&f.clock>=f.ready)f.combo162=false;if(!f.motion&&!f.cast162&&f.queue162!=null){let k=f.queue162;f.queue162=null;request162(f,k)}}
 
 function attack156(f,area){return request162(f,area?1:-1)}
@@ -188,14 +206,17 @@ function combat156(f, dt, battle) {
   const defeated = battle?.onDefeat ?? fieldReward157;
   const time = battle?.time ?? e.s.clock;
   f.clock += dt;
-  phase162(f);
+  const beforeStatus=f.hp;
+  updateStatus177(f,f.clock,f.power.mnd??0,roll);
+  if(beforeStatus>0&&f.hp===0){f.deadAt=f.clock;f.motion=null;}
+  if(!stopped177(f,f.clock))phase162(f);
   f.fx = f.fx.filter(x => x.until > f.clock);
   if (f.hp <= 0) {
     if (f.clock - f.deadAt >= 30) return169(f);
     return;
   }
 
-  if (f.motion && f.clock >= f.motion.until) {
+  if (!stopped177(f,f.clock) && f.motion && f.clock >= f.motion.until) {
     const attack = f.motion;
     const c = profile161(f);
     const p = f.power;
@@ -204,35 +225,36 @@ function combat156(f, dt, battle) {
     for (const m of attack.targets) {
       if (m.hp <= 0) continue;
       const q = mob161(m);
+      let skillDamage=0;
       for (let i = 0; i < attack.hits && m.hp > 0; i++) {
         const mult = attack.mult * bonus177(f) * (1+(p.buff.out+p.gear.out+((c.food173||0)>time?5:0))/100)
           * p.g.damage * (1+p.gear.ring/100);
-        const damage = hit156(p.atk,defense180(c,q.def,roll),mult,chance161(p.hit,q.eva),
+        const damage = hit156(p.atk,defense180(c,attackDefense(p.attackType,q.pd,q.md),roll),mult,chance161(p.hit,q.eva),
           crit161(p.crit,p.agi,q.agi),roll,1.5*(1+(p.buff.critDamage+3*p.g.b[17])/100),p.g.damageCap);
-        hit177(f,m,attack,damage);
+        hit177(f,m,attack,damage,roll);
+        skillDamage+=damage;
         if (damage > 0) wear175(c,c.weapon,m.t[1],q.def);
         m.hp = Math.max(0,m.hp-damage);
         battle?.onDamage?.('out',damage);
         f.fx.push({x:m.x,y:m.y,text:damage?String(damage):'MISS',until:f.clock+.8});
         if (m.hp === 0) {
-          m.respawn = f.clock + 15;
+          m.respawn = Infinity;
           f.kills++;
           f.log = m.t[0] + ' 討伐';
           defeated(f,m);
-        } else {
-          m.state = '追跡';
-          if (!m.victim || !f.party || !f.party.includes(m.victim)) m.victim = f;
         }
       }
+      if(m.hp>0)recordMobHit(m,f,f.clock,skillDamage);
     }
   }
 
   for (const m of f.mobs) {
     if (m.hp <= 0 || stopped177(m,f.clock) || m.victim !== f || m.state !== '接近'
-      || Math.hypot(f.x-m.x,f.y-m.y)>3 || f.clock<(m.next||0)) continue;
-    m.next = f.clock+1.5;
+      || Math.hypot(f.x-m.x,f.y-m.y)>mobRange(m) || f.clock+1e-7<(m.next||0)) continue;
+    const skill=MONSTER_NORMAL_SKILL;
+    m.next = f.clock+skill.ct;
     f.lastFight169 = f.clock;
-    const damage = Math.floor(incoming161(f,m,roll)*(1-(f.power.buff.cut+f.power.g.b[14]+f.power.gear.cut)/100)
+    const damage = Math.floor(incoming161(f,m,roll,skill)*(1-(f.power.buff.cut+f.power.g.b[14]+f.power.gear.cut)/100)
       *(f.combo162?.85:1));
     if (f.cast162) {
       f.cast162.damage += damage;
