@@ -1,0 +1,7 @@
+/.codex-attachments/
+/ElysiumOnline-Windows-x64/
+**/bin/
+**/obj/
+/.vs/
+*.user
+elysium-observer-day*.json

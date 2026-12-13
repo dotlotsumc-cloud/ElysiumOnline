@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b18">
+  <meta name="color-scheme" content="dark">
+  <title>Elysium Online | CPU観察</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="observer.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="battle.js"></script>
+  <script defer src="interface.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="compass" aria-hidden="true"><span>✦</span></span><div><h1>Elysium <span>Online</span></h1><div class="subtitle">エルセリアのCPU観察</div></div></div>
+    <div class="workspace-tabs observer-tabs" id="workspace-tabs" role="tablist" aria-label="モード切替">
+      <button type="button" id="mode-observe" role="tab" aria-controls="observe-workspace" aria-selected="true">ワールド観察</button>
+      <button type="button" id="mode-battle" role="tab" aria-controls="battle-workspace" aria-selected="false" tabindex="-1">模擬戦</button>
+    </div>
+    <div class="world-summary" id="world-summary">
+      <div class="summary-item"><span>ワールド時刻</span><strong id="clock">聖暦1000年・第1日 00:00:00</strong></div>
+      <div class="summary-item population"><span>オンライン</span><strong><i class="dot"></i><span id="population">—</span><small> / 300</small></strong></div>
+    </div>
+    <button class="save-button" id="open-save" type="button"><span class="save-icon" aria-hidden="true"></span>保存・読込</button>
+  </header>
+  <main class="layout" id="observe-workspace" role="tabpanel" aria-labelledby="mode-observe">
+    <section class="field panel" aria-labelledby="field-title">
+      <header class="panel-head">
+        <div>
+          <div class="section-label" id="region">カンクルシス</div>
+          <h2 id="field-title">カンクルー近郊</h2>
+        </div>
+        <label class="map-picker"><span>観察マップ</span><select id="map-select"></select></label>
+      </header>
+      <div class="viewport" id="viewport">
+        <canvas id="field-canvas" aria-label="CPUとモンスターが活動するフィールド。CPUを選ぶと追従します"></canvas>
+        <div class="field-overlay">
+          <span class="tag"><i class="dot"></i><span id="map-population">—</span></span>
+          <span class="tag" id="level-range">Lv.1–11</span>
+        </div>
+        <div class="minimap-frame">
+          <span aria-hidden="true">ミニマップ</span>
+          <canvas id="minimap" width="130" height="108" tabindex="0" role="button" aria-label="ミニマップ。クリックで視点を移動し、Enterで全体表示を切り替え"></canvas>
+        </div>
+        <div class="camera-actions">
+          <button type="button" id="zoom-out" title="縮小" aria-label="縮小">−</button>
+          <button type="button" id="zoom-in" title="拡大" aria-label="拡大">+</button>
+          <button type="button" id="overview" aria-pressed="false">全体</button>
+          <button type="button" id="release" title="追従を解除">追従解除</button>
+        </div>
+      </div>
+      <footer class="field-controls">
+        <button type="button" id="play" class="play" aria-label="一時停止" title="一時停止">Ⅱ</button>
+        <div class="speed"><label for="speed">時間倍率</label><select id="speed"></select></div>
+        <span class="rate" id="rate" data-state="running">進行中</span>
+        <span class="camera-readout" id="camera-readout">追従カメラ</span>
+      </footer>
+    </section>
+    <aside class="side panel" aria-label="観察パネル">
+      <section class="focus" aria-labelledby="focus-title">
+        <div class="identity-head"><h2 id="focus-title">観察対象</h2><span class="pill" id="focus-state"></span></div>
+        <div id="focus"></div>
+      </section>
+      <div class="observer-tabs" id="observer-tabs" role="tablist" aria-label="観察情報">
+        <button type="button" role="tab" id="tab-roster" data-panel="roster" aria-selected="true" aria-controls="panel-roster">CPU一覧</button>
+        <button type="button" role="tab" id="tab-details" data-panel="details" aria-selected="false" aria-controls="panel-details" tabindex="-1">詳細</button>
+        <button type="button" role="tab" id="tab-log" data-panel="log" aria-selected="false" aria-controls="panel-log" tabindex="-1">行動ログ</button>
+        <button type="button" role="tab" id="tab-stats" data-panel="stats" aria-selected="false" aria-controls="panel-stats" tabindex="-1">統計</button>
+      </div>
+      <section class="tab-body roster" role="tabpanel" id="panel-roster" aria-labelledby="tab-roster" tabindex="0">
+        <div class="list-tools">
+          <label class="search-box"><input id="search" type="search" autocomplete="off" placeholder="名前・種族・役割で検索" aria-label="CPUを検索"></label>
+          <span class="tab-count" id="roster-count"></span>
+        </div>
+        <div class="segmented" id="roster-tabs" aria-label="CPU一覧の範囲">
+          <button type="button" data-roster="local" aria-pressed="true">このマップ</button>
+          <button type="button" data-roster="online" aria-pressed="false">オンライン</button>
+          <button type="button" data-roster="all" aria-pressed="false">全CPU</button>
+        </div>
+        <div class="roster-scroll" id="roster"></div>
+      </section>
+      <section class="tab-body details-panel" role="tabpanel" id="panel-details" aria-labelledby="tab-details" tabindex="0" hidden>
+        <div id="focus-details"></div>
+      </section>
+      <section class="tab-body timeline" role="tabpanel" id="panel-log" aria-labelledby="tab-log" tabindex="0" hidden>
+        <label class="log-scope" for="log-scope"><span>表示範囲</span><select id="log-scope"><option value="map">このマップ</option><option value="focus">観察対象</option><option value="world">ワールド全体</option></select></label>
+        <div class="segmented log-filters" id="feed-tabs" aria-label="ログの種類">
+          <button type="button" data-feed="all" aria-pressed="true">すべて</button>
+          <button type="button" data-feed="combat" aria-pressed="false">戦闘</button>
+          <button type="button" data-feed="progress" aria-pressed="false">成長</button>
+          <button type="button" data-feed="life" aria-pressed="false">生活・取引</button>
+          <button type="button" data-feed="party" aria-pressed="false">PT</button>
+          <button type="button" data-feed="presence" aria-pressed="false">入退場</button>
+        </div>
+        <div id="feed" class="feed"></div>
+      </section>
+      <section class="tab-body counts" role="tabpanel" id="panel-stats" aria-labelledby="tab-stats" tabindex="0" hidden>
+        <dl id="counts"></dl>
+      </section>
+    </aside>
+  </main>
+  <section class="layout battle-layout" id="battle-workspace" role="tabpanel" aria-labelledby="mode-battle" hidden>
+    <form id="battle-form" class="panel battle-form">
+      <fieldset id="battle-config" class="battle-config">
+        <legend class="sr-only">模擬戦の設定</legend>
+        <section class="setup-group">
+          <h2>キャラクター作成</h2>
+          <label>名前<input id="battle-name" maxlength="40" placeholder="空欄ならキャラクター名"></label>
+          <div class="setup-pair">
+            <label>キャラクター<select id="battle-hero"></select></label>
+            <label>レベル<input id="battle-level" type="number" min="1" max="210" step="1" value="12" required></label>
+          </div>
+          <label>スタイル<select id="battle-style"></select></label>
+          <div class="setup-pair">
+            <label>武器<select id="battle-weapon"></select></label>
+            <label>武器レベル<select id="battle-weapon-level"></select></label>
+          </div>
+          <div class="setup-pair">
+            <label>鎧レベル<select id="battle-armor"></select></label>
+            <label>戦術<select id="battle-tactic"><option value="skills">スキル併用</option><option value="normal">通常攻撃のみ</option></select></label>
+          </div>
+          <details class="battle-bp">
+            <summary>ステータス配分 <span id="battle-bp-total"></span></summary>
+            <div id="battle-bp-fields" class="battle-bp-fields"></div>
+          </details>
+        </section>
+        <section class="setup-group">
+          <h2>対戦相手</h2>
+          <label>出現エリア<select id="battle-region"></select></label>
+          <label>敵<select id="battle-target"></select></label>
+        </section>
+      </fieldset>
+      <footer class="battle-submit">
+        <p id="battle-error" role="status"></p>
+        <button class="play" id="battle-start" type="submit">戦闘開始</button>
+      </footer>
+    </form>
+    <section class="field panel battle-field" aria-labelledby="battle-title">
+      <header class="panel-head">
+        <div><h2 id="battle-title">戦闘シミュレーション</h2></div>
+        <div class="battle-status"><span id="battle-status" class="pill" role="status">準備中</span><strong id="battle-clock">00:00.0</strong></div>
+      </header>
+      <div class="battle-combatants">
+        <div class="combatant" id="battle-player"></div>
+        <span class="versus" aria-hidden="true">VS</span>
+        <div class="combatant enemy" id="battle-enemy"></div>
+      </div>
+      <div class="viewport battle-viewport">
+        <canvas id="battle-canvas" aria-label="模擬戦のキャラクターと敵"></canvas>
+        <div id="battle-result" class="battle-result" hidden>
+          <strong id="result-title"></strong><span id="result-detail"></span>
+        </div>
+      </div>
+      <div class="battle-report">
+        <div class="battle-report-head"><h3>戦闘ログ</h3><span id="battle-damage"></span></div>
+        <div id="battle-events" class="battle-events" aria-label="戦闘ログ"></div>
+      </div>
+      <footer class="field-controls battle-controls">
+        <button type="button" id="battle-pause" disabled>一時停止</button>
+        <div class="speed"><label for="battle-speed">時間倍率</label><select id="battle-speed"><option value="1">1倍</option><option value="2">2倍</option><option value="5">5倍</option><option value="10">10倍</option></select></div>
+        <button type="button" id="battle-stop" disabled>終了</button>
+        <span class="camera-readout">制限時間 3分</span>
+      </footer>
+    </section>
+  </section>
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <form method="dialog"><div class="side-head"><h2 id="save-title">保存・読込</h2><button type="submit" aria-label="閉じる">✕</button></div></form>
+    <div class="save-body">
+      <p>ワールド時刻、CPU、戦闘中の状態を保存します。読込後は一時停止します。</p>
+      <div class="save-grid">
+        <button type="button" id="save-local" class="play">端末に保存</button><button type="button" id="load-local">端末から読込</button>
+        <button type="button" id="export">JSONを書き出す</button><button type="button" id="import">JSONを読み込む</button>
+      </div>
+      <input type="file" accept="application/json,.json" id="import-file" hidden>
+      <p id="save-status" role="status"></p>
+    </div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <noscript>CPU観察を起動するには JavaScript を有効にしてください。</noscript>
+</body>
+</html>
