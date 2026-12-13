@@ -1,0 +1,929 @@
+{
+  "version": "0.9.0",
+  "status": "prototype",
+  "source": "procedural independently rasterized frame animation",
+  "cell": [
+    128,
+    128
+  ],
+  "anchor": [
+    64,
+    64
+  ],
+  "files": {
+    "physical.webp": {
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 122900,
+      "sha256": "b02ea6c761228727d64c53aa6dd0cb0af6fa13e7fdd7d5fd5d996f9b0e20f093",
+      "git_blob_sha": "1f697e6098757db945e15fd1b9a39db5721ce498"
+    },
+    "elemental-a.webp": {
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 160466,
+      "sha256": "45416750b464d3584eb9be3288b729cc2477d2965bb4c59b5900ca701ded069f",
+      "git_blob_sha": "c000a2afc2dec388ca173ed839eb2ae03427387f"
+    },
+    "elemental-b.webp": {
+      "size": [
+        1024,
+        384
+      ],
+      "bytes": 139150,
+      "sha256": "c5dec238c59161dffb94f8304bdb8c9a51da5b6a840615ace83aaaed0020f93b",
+      "git_blob_sha": "6911aa923882381e4128ecdc4e0ad34c8434dbac"
+    },
+    "support.webp": {
+      "size": [
+        1024,
+        384
+      ],
+      "bytes": 116484,
+      "sha256": "2978d81bde88c593af3b1397cb664e3b22c895e68afb4cf182f181d0861fb664",
+      "git_blob_sha": "e5d035c4415df7c663e4d6d81d0e3b51698d0fc7"
+    }
+  },
+  "animations": {
+    "fx_slash": {
+      "atlas": "physical.webp",
+      "frames": [
+        [
+          0,
+          0,
+          128,
+          128
+        ],
+        [
+          128,
+          0,
+          128,
+          128
+        ],
+        [
+          256,
+          0,
+          128,
+          128
+        ],
+        [
+          384,
+          0,
+          128,
+          128
+        ],
+        [
+          512,
+          0,
+          128,
+          128
+        ],
+        [
+          640,
+          0,
+          128,
+          128
+        ],
+        [
+          768,
+          0,
+          128,
+          128
+        ],
+        [
+          896,
+          0,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 65,
+      "duration_ms": 520,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "target",
+      "visual_only": true
+    },
+    "fx_thrust": {
+      "atlas": "physical.webp",
+      "frames": [
+        [
+          0,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          256,
+          128,
+          128,
+          128
+        ],
+        [
+          384,
+          128,
+          128,
+          128
+        ],
+        [
+          512,
+          128,
+          128,
+          128
+        ],
+        [
+          640,
+          128,
+          128,
+          128
+        ],
+        [
+          768,
+          128,
+          128,
+          128
+        ],
+        [
+          896,
+          128,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 65,
+      "duration_ms": 520,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "target",
+      "visual_only": true
+    },
+    "fx_impact": {
+      "atlas": "physical.webp",
+      "frames": [
+        [
+          0,
+          256,
+          128,
+          128
+        ],
+        [
+          128,
+          256,
+          128,
+          128
+        ],
+        [
+          256,
+          256,
+          128,
+          128
+        ],
+        [
+          384,
+          256,
+          128,
+          128
+        ],
+        [
+          512,
+          256,
+          128,
+          128
+        ],
+        [
+          640,
+          256,
+          128,
+          128
+        ],
+        [
+          768,
+          256,
+          128,
+          128
+        ],
+        [
+          896,
+          256,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 65,
+      "duration_ms": 520,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "target",
+      "visual_only": true
+    },
+    "fx_hit": {
+      "atlas": "physical.webp",
+      "frames": [
+        [
+          0,
+          384,
+          128,
+          128
+        ],
+        [
+          128,
+          384,
+          128,
+          128
+        ],
+        [
+          256,
+          384,
+          128,
+          128
+        ],
+        [
+          384,
+          384,
+          128,
+          128
+        ],
+        [
+          512,
+          384,
+          128,
+          128
+        ],
+        [
+          640,
+          384,
+          128,
+          128
+        ],
+        [
+          768,
+          384,
+          128,
+          128
+        ],
+        [
+          896,
+          384,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 65,
+      "duration_ms": 520,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "target",
+      "visual_only": true
+    },
+    "fx_fire": {
+      "atlas": "elemental-a.webp",
+      "frames": [
+        [
+          0,
+          0,
+          128,
+          128
+        ],
+        [
+          128,
+          0,
+          128,
+          128
+        ],
+        [
+          256,
+          0,
+          128,
+          128
+        ],
+        [
+          384,
+          0,
+          128,
+          128
+        ],
+        [
+          512,
+          0,
+          128,
+          128
+        ],
+        [
+          640,
+          0,
+          128,
+          128
+        ],
+        [
+          768,
+          0,
+          128,
+          128
+        ],
+        [
+          896,
+          0,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 90,
+      "duration_ms": 720,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "target",
+      "visual_only": true
+    },
+    "fx_water": {
+      "atlas": "elemental-a.webp",
+      "frames": [
+        [
+          0,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          256,
+          128,
+          128,
+          128
+        ],
+        [
+          384,
+          128,
+          128,
+          128
+        ],
+        [
+          512,
+          128,
+          128,
+          128
+        ],
+        [
+          640,
+          128,
+          128,
+          128
+        ],
+        [
+          768,
+          128,
+          128,
+          128
+        ],
+        [
+          896,
+          128,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 90,
+      "duration_ms": 720,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "ground",
+      "visual_only": true
+    },
+    "fx_wind": {
+      "atlas": "elemental-a.webp",
+      "frames": [
+        [
+          0,
+          256,
+          128,
+          128
+        ],
+        [
+          128,
+          256,
+          128,
+          128
+        ],
+        [
+          256,
+          256,
+          128,
+          128
+        ],
+        [
+          384,
+          256,
+          128,
+          128
+        ],
+        [
+          512,
+          256,
+          128,
+          128
+        ],
+        [
+          640,
+          256,
+          128,
+          128
+        ],
+        [
+          768,
+          256,
+          128,
+          128
+        ],
+        [
+          896,
+          256,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 90,
+      "duration_ms": 720,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "target",
+      "visual_only": true
+    },
+    "fx_earth": {
+      "atlas": "elemental-a.webp",
+      "frames": [
+        [
+          0,
+          384,
+          128,
+          128
+        ],
+        [
+          128,
+          384,
+          128,
+          128
+        ],
+        [
+          256,
+          384,
+          128,
+          128
+        ],
+        [
+          384,
+          384,
+          128,
+          128
+        ],
+        [
+          512,
+          384,
+          128,
+          128
+        ],
+        [
+          640,
+          384,
+          128,
+          128
+        ],
+        [
+          768,
+          384,
+          128,
+          128
+        ],
+        [
+          896,
+          384,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 90,
+      "duration_ms": 720,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "ground",
+      "visual_only": true
+    },
+    "fx_light": {
+      "atlas": "elemental-b.webp",
+      "frames": [
+        [
+          0,
+          0,
+          128,
+          128
+        ],
+        [
+          128,
+          0,
+          128,
+          128
+        ],
+        [
+          256,
+          0,
+          128,
+          128
+        ],
+        [
+          384,
+          0,
+          128,
+          128
+        ],
+        [
+          512,
+          0,
+          128,
+          128
+        ],
+        [
+          640,
+          0,
+          128,
+          128
+        ],
+        [
+          768,
+          0,
+          128,
+          128
+        ],
+        [
+          896,
+          0,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 90,
+      "duration_ms": 720,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "target",
+      "visual_only": true
+    },
+    "fx_dark": {
+      "atlas": "elemental-b.webp",
+      "frames": [
+        [
+          0,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          256,
+          128,
+          128,
+          128
+        ],
+        [
+          384,
+          128,
+          128,
+          128
+        ],
+        [
+          512,
+          128,
+          128,
+          128
+        ],
+        [
+          640,
+          128,
+          128,
+          128
+        ],
+        [
+          768,
+          128,
+          128,
+          128
+        ],
+        [
+          896,
+          128,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 90,
+      "duration_ms": 720,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "target",
+      "visual_only": true
+    },
+    "fx_ice": {
+      "atlas": "elemental-b.webp",
+      "frames": [
+        [
+          0,
+          256,
+          128,
+          128
+        ],
+        [
+          128,
+          256,
+          128,
+          128
+        ],
+        [
+          256,
+          256,
+          128,
+          128
+        ],
+        [
+          384,
+          256,
+          128,
+          128
+        ],
+        [
+          512,
+          256,
+          128,
+          128
+        ],
+        [
+          640,
+          256,
+          128,
+          128
+        ],
+        [
+          768,
+          256,
+          128,
+          128
+        ],
+        [
+          896,
+          256,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 90,
+      "duration_ms": 720,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "ground",
+      "visual_only": true
+    },
+    "fx_heal": {
+      "atlas": "support.webp",
+      "frames": [
+        [
+          0,
+          0,
+          128,
+          128
+        ],
+        [
+          128,
+          0,
+          128,
+          128
+        ],
+        [
+          256,
+          0,
+          128,
+          128
+        ],
+        [
+          384,
+          0,
+          128,
+          128
+        ],
+        [
+          512,
+          0,
+          128,
+          128
+        ],
+        [
+          640,
+          0,
+          128,
+          128
+        ],
+        [
+          768,
+          0,
+          128,
+          128
+        ],
+        [
+          896,
+          0,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 110,
+      "duration_ms": 880,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "ground",
+      "visual_only": true
+    },
+    "fx_buff": {
+      "atlas": "support.webp",
+      "frames": [
+        [
+          0,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          256,
+          128,
+          128,
+          128
+        ],
+        [
+          384,
+          128,
+          128,
+          128
+        ],
+        [
+          512,
+          128,
+          128,
+          128
+        ],
+        [
+          640,
+          128,
+          128,
+          128
+        ],
+        [
+          768,
+          128,
+          128,
+          128
+        ],
+        [
+          896,
+          128,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 110,
+      "duration_ms": 880,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "ground",
+      "visual_only": true
+    },
+    "fx_magic_circle": {
+      "atlas": "support.webp",
+      "frames": [
+        [
+          0,
+          256,
+          128,
+          128
+        ],
+        [
+          128,
+          256,
+          128,
+          128
+        ],
+        [
+          256,
+          256,
+          128,
+          128
+        ],
+        [
+          384,
+          256,
+          128,
+          128
+        ],
+        [
+          512,
+          256,
+          128,
+          128
+        ],
+        [
+          640,
+          256,
+          128,
+          128
+        ],
+        [
+          768,
+          256,
+          128,
+          128
+        ],
+        [
+          896,
+          256,
+          128,
+          128
+        ]
+      ],
+      "frame_ms": 110,
+      "duration_ms": 880,
+      "loop": false,
+      "anchor": [
+        64,
+        64
+      ],
+      "placement": "ground",
+      "visual_only": true
+    }
+  },
+  "timing_policy": "visual only; sync normalized playback to existing battle event; no hitbox or damage change",
+  "validation": {
+    "nonempty_frames": 112,
+    "distinct_frames_per_effect": 8,
+    "alpha_and_visible_rgba_roundtrip": true,
+    "clear_border_px": 4,
+    "game_test": false
+  }
+}
