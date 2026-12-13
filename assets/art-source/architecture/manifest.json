@@ -1,0 +1,671 @@
+{
+  "version": "0.5.0",
+  "status": "prototype",
+  "layer_policy": "no floor baked in; ground separate, all upright objects use anchor Y sorting; collision defined externally",
+  "files": {
+    "buildings.webp": {
+      "size": [
+        768,
+        384
+      ],
+      "bytes": 304332,
+      "sha256": "dee8ddb4e1ac96e45f47493078d4466142063b0f415d4368bbafb315f0778cbb",
+      "git_blob_sha": "c9cb6e3b9d6e1a9a0f9018801164ebc551b9e907"
+    },
+    "structures.webp": {
+      "size": [
+        512,
+        256
+      ],
+      "bytes": 77148,
+      "sha256": "ac9d10ee98922fe3780ed8db063c83272c06a18a253bca8c8197649ee38d407b",
+      "git_blob_sha": "0dc93da12cc9161868c7a88c48eba02af1d29f83"
+    },
+    "wall-kit.webp": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 3472,
+      "sha256": "e17bc5a86072bf6ff564094de395bc6069acf5154fbc88c5c46980e9e61532d8",
+      "git_blob_sha": "46bc0530381f19dc6686c6172e23322351cd3915"
+    },
+    "column.webp": {
+      "size": [
+        128,
+        128
+      ],
+      "bytes": 742,
+      "sha256": "1225459122d1f193aa4773ea3b4634ea78eb221b562ffe7eed967d8ef40df57a",
+      "git_blob_sha": "fa65d37d22b3c42b0a4a9028cec5a4b506baa8e5"
+    }
+  },
+  "assets": [
+    {
+      "id": "adventurer_guild",
+      "atlas": "buildings.webp",
+      "rect": [
+        0,
+        0,
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        180
+      ],
+      "layer": "building",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "weapon_shop",
+      "atlas": "buildings.webp",
+      "rect": [
+        192,
+        0,
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        180
+      ],
+      "layer": "building",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "armor_shop",
+      "atlas": "buildings.webp",
+      "rect": [
+        384,
+        0,
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        180
+      ],
+      "layer": "building",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "general_shop",
+      "atlas": "buildings.webp",
+      "rect": [
+        576,
+        0,
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        180
+      ],
+      "layer": "building",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "inn",
+      "atlas": "buildings.webp",
+      "rect": [
+        0,
+        192,
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        180
+      ],
+      "layer": "building",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "blacksmith",
+      "atlas": "buildings.webp",
+      "rect": [
+        192,
+        192,
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        180
+      ],
+      "layer": "building",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "temple",
+      "atlas": "buildings.webp",
+      "rect": [
+        384,
+        192,
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        180
+      ],
+      "layer": "building",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "castle",
+      "atlas": "buildings.webp",
+      "rect": [
+        576,
+        192,
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        180
+      ],
+      "layer": "building",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "wood_fence",
+      "atlas": "structures.webp",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        119
+      ],
+      "layer": "prop",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "wood_bridge",
+      "atlas": "structures.webp",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        119
+      ],
+      "layer": "prop",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "stone_stairs",
+      "atlas": "structures.webp",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        119
+      ],
+      "layer": "prop",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "barrel",
+      "atlas": "structures.webp",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        119
+      ],
+      "layer": "prop",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "crate",
+      "atlas": "structures.webp",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        119
+      ],
+      "layer": "prop",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "campfire",
+      "atlas": "structures.webp",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        119
+      ],
+      "layer": "prop",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "waypoint_crystal",
+      "atlas": "structures.webp",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        119
+      ],
+      "layer": "prop",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "wood_sign",
+      "atlas": "structures.webp",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        119
+      ],
+      "layer": "prop",
+      "collision": "external_map_data",
+      "status": "static_crop_prototype"
+    },
+    {
+      "id": "stone_wall_00",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 0,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_01",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 1,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_02",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 2,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_03",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 3,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_04",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 4,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_05",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 5,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_06",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 6,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_07",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 7,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_08",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 8,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_09",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 9,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_10",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 10,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_11",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 11,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_12",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 12,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_13",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 13,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_14",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 14,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_wall_15",
+      "atlas": "wall-kit.webp",
+      "rect": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "mask": 15,
+      "height_px": 44,
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    },
+    {
+      "id": "stone_column",
+      "atlas": "column.webp",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        102
+      ],
+      "layer": "wall",
+      "collision": "external_map_data",
+      "status": "geometry_prototype"
+    }
+  ],
+  "wall_kit": {
+    "bitmask": {
+      "N": 1,
+      "E": 2,
+      "S": 4,
+      "W": 8
+    },
+    "axes": "N=-Y E=+X S=+Y W=-X before projection",
+    "tile_diamond_size_screen": [
+      64,
+      32
+    ],
+    "tile_step_screen": {
+      "E": [
+        32,
+        16
+      ],
+      "S": [
+        -32,
+        16
+      ]
+    },
+    "world_tile_units": 64,
+    "projection": "screen x=(world x-world y)*0.5; screen y=(world x+world y)*0.25",
+    "height_px": 44,
+    "half_thickness_world": 5,
+    "anchor": [
+      64,
+      102
+    ],
+    "mask_0": "pier",
+    "quality": "generated masonry geometry, edge meeting by construction; not visually seamless across tile faces or tested in runtime"
+  }
+}
