@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "status": "prototype",
   "source": "AI generated 12 independent poses; checkerboard removed; common scale, anchor and mirrored direction",
   "files": {
@@ -11,6 +11,24 @@
       "bytes": 203654,
       "git_blob_sha": "19ef052602898f44e6f8fc6cdac8b4aa1c353140",
       "sha256": "7f0a382385588afded141a496c0e9bd984cde365016dcc0e14ab296628293285"
+    },
+    "wolf.webp": {
+      "size": [
+        512,
+        768
+      ],
+      "bytes": 242750,
+      "sha256": "bb12dbff39c4971e190473d3e37d02bb469f54d7ee4d0d021730a7cc79e7a539",
+      "git_blob_sha": "d8ab329de6073302a3e3e9cb95340fcb1625f30c"
+    },
+    "snow-wolf.webp": {
+      "size": [
+        512,
+        768
+      ],
+      "bytes": 208056,
+      "sha256": "40ad981c31200d6a2ffaa4603b5d7b682d9141473d2934fc2735dcb901bdf144",
+      "git_blob_sha": "79b7a80ab7a9075f79c96f6925e10bdc94cc9d05"
     }
   },
   "cell": [
@@ -443,5 +461,469 @@
     "windows_test": false
   },
   "monster": "grass_slime",
-  "direction_note": "down_left = source view; down_right = horizontal mirror; rear and remaining directions not made"
+  "direction_note": "down_left = source view; down_right = horizontal mirror; rear and remaining directions not made",
+  "additional_monsters": {
+    "wolf": {
+      "source": "12 AI-generated wolf poses, alpha cleanup, fixed common scale and bottom alignment, horizontal mirror",
+      "animations": {
+        "down_left": {
+          "idle": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                0,
+                0,
+                128,
+                128
+              ],
+              [
+                128,
+                0,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                256,
+                0,
+                128,
+                128
+              ],
+              [
+                384,
+                0,
+                128,
+                128
+              ],
+              [
+                0,
+                128,
+                128,
+                128
+              ],
+              [
+                128,
+                128,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                256,
+                128,
+                128,
+                128
+              ],
+              [
+                384,
+                128,
+                128,
+                128
+              ],
+              [
+                0,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                128,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                256,
+                256,
+                128,
+                128
+              ],
+              [
+                384,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        },
+        "down_right": {
+          "idle": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                0,
+                384,
+                128,
+                128
+              ],
+              [
+                128,
+                384,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                256,
+                384,
+                128,
+                128
+              ],
+              [
+                384,
+                384,
+                128,
+                128
+              ],
+              [
+                0,
+                512,
+                128,
+                128
+              ],
+              [
+                128,
+                512,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                256,
+                512,
+                128,
+                128
+              ],
+              [
+                384,
+                512,
+                128,
+                128
+              ],
+              [
+                0,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                128,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "wolf.webp",
+            "frames": [
+              [
+                256,
+                640,
+                128,
+                128
+              ],
+              [
+                384,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        }
+      }
+    },
+    "snow_wolf": {
+      "source": "same wolf poses, blue-white fur palette variant; not independent snow-wolf pose art",
+      "animations": {
+        "down_left": {
+          "idle": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                0,
+                0,
+                128,
+                128
+              ],
+              [
+                128,
+                0,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                256,
+                0,
+                128,
+                128
+              ],
+              [
+                384,
+                0,
+                128,
+                128
+              ],
+              [
+                0,
+                128,
+                128,
+                128
+              ],
+              [
+                128,
+                128,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                256,
+                128,
+                128,
+                128
+              ],
+              [
+                384,
+                128,
+                128,
+                128
+              ],
+              [
+                0,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                128,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                256,
+                256,
+                128,
+                128
+              ],
+              [
+                384,
+                256,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        },
+        "down_right": {
+          "idle": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                0,
+                384,
+                128,
+                128
+              ],
+              [
+                128,
+                384,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 400,
+            "loop": true
+          },
+          "move": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                256,
+                384,
+                128,
+                128
+              ],
+              [
+                384,
+                384,
+                128,
+                128
+              ],
+              [
+                0,
+                512,
+                128,
+                128
+              ],
+              [
+                128,
+                512,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 140,
+            "loop": true
+          },
+          "attack": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                256,
+                512,
+                128,
+                128
+              ],
+              [
+                384,
+                512,
+                128,
+                128
+              ],
+              [
+                0,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 130,
+            "loop": false
+          },
+          "hit": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                128,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 160,
+            "loop": false
+          },
+          "death": {
+            "atlas": "snow-wolf.webp",
+            "frames": [
+              [
+                256,
+                640,
+                128,
+                128
+              ],
+              [
+                384,
+                640,
+                128,
+                128
+              ]
+            ],
+            "frame_ms": 240,
+            "loop": false
+          }
+        }
+      },
+      "variant_of": "wolf",
+      "previous_static_design": "../monster-extra/manifest.json"
+    }
+  },
+  "additional_validation": {
+    "nonempty_cells": 48,
+    "source_wolf_distinct_poses": 12,
+    "outer_edges_transparent": true,
+    "lossless_visible_rgba": true,
+    "windows_test": false
+  },
+  "counts": {
+    "grass_slime": 24,
+    "wolf": 24,
+    "snow_wolf": 24,
+    "total": 72
+  },
+  "schema_note": "animations is legacy grass_slime; additional_monsters holds wolf and snow_wolf. Existing grass slime coordinates unchanged."
 }
